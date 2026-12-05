@@ -1,0 +1,49 @@
+group,year,letters,with_prolific_debutant,share_pct
+Nature Portfolio,2019,458,0,0.0
+Nature Portfolio,2020,451,0,0.0
+Nature Portfolio,2021,490,0,0.0
+Nature Portfolio,2022,461,0,0.0
+Nature Portfolio,2023,442,1,0.23
+Nature Portfolio,2024,515,16,3.11
+Nature Portfolio,2025,434,22,5.07
+Nature Portfolio,2026,415,9,2.17
+NEJM,2019,656,0,0.0
+NEJM,2020,842,0,0.0
+NEJM,2021,685,0,0.0
+NEJM,2022,542,0,0.0
+NEJM,2023,542,8,1.48
+NEJM,2024,487,8,1.64
+NEJM,2025,472,13,2.75
+NEJM,2026,499,16,3.21
+Lancet family,2019,1181,0,0.0
+Lancet family,2020,1648,0,0.0
+Lancet family,2021,1371,0,0.0
+Lancet family,2022,1023,0,0.0
+Lancet family,2023,1112,17,1.53
+Lancet family,2024,1387,56,4.04
+Lancet family,2025,1379,107,7.76
+Lancet family,2026,1345,81,6.02
+JAMA Network,2019,556,0,0.0
+JAMA Network,2020,865,0,0.0
+JAMA Network,2021,666,0,0.0
+JAMA Network,2022,254,0,0.0
+JAMA Network,2023,602,23,3.82
+JAMA Network,2024,366,18,4.92
+JAMA Network,2025,2,0,0.0
+JAMA Network,2026,2,0,0.0
+BMJ,2019,547,0,0.0
+BMJ,2020,508,0,0.0
+BMJ,2021,464,0,0.0
+BMJ,2022,394,0,0.0
+BMJ,2023,432,6,1.39
+BMJ,2024,421,8,1.9
+BMJ,2025,294,3,1.02
+BMJ,2026,305,13,4.26
+other,2019,53668,0,0.0
+other,2020,73674,0,0.0
+other,2021,69727,0,0.0
+other,2022,60023,0,0.0
+other,2023,54498,3758,6.9
+other,2024,60372,7031,11.65
+other,2025,60736,10207,16.81
+other,2026,74924,15156,20.23
