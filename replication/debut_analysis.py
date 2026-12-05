@@ -87,13 +87,13 @@ def analyse(records, label, post_start=2023, last_year=None):
         years = [y for y in years if y <= last_year]
     rows = []
     # by period
-    for thr in (3, 5, 10):
-        pre = [n for (y, n) in debut.values() if 2005 <= y < post_start]
+    for thr, pre_from in [(3, 2005), (5, 2005), (10, 2005), (3, 2006), (5, 2006), (10, 2006)]:
+        pre = [n for (y, n) in debut.values() if pre_from <= y < post_start]
         post = [n for (y, n) in debut.values() if post_start <= y <= (last_year or 9999)]
         k1, n1 = sum(n >= thr for n in pre), len(pre)
         k2, n2 = sum(n >= thr for n in post), len(post)
         rr, lo, hi = rr_ci(k1, n1, k2, n2)
-        rows.append({"source": label, "level": "period", "threshold": thr, "pre_n": n1, "pre_k": k1,
+        rows.append({"source": label, "level": f"period_pre{pre_from}", "threshold": thr, "pre_n": n1, "pre_k": k1,
                      "pre_pct": round(100 * k1 / n1, 3), "post_n": n2, "post_k": k2, "post_pct": round(100 * k2 / n2, 3),
                      "rr": round(rr, 2), "rr_lo": round(lo, 2), "rr_hi": round(hi, 2)})
     # by year
@@ -142,7 +142,7 @@ def main():
     write(rows, f"debut_{src}.csv")
     write(hyper(per, src), f"hyper_{src}.csv")
     for r in rows:
-        if r["level"] == "period":
+        if r["level"].startswith("period"):
             print(r)
 
 
