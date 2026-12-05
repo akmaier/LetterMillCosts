@@ -6,35 +6,32 @@ cost of verifying it. Our hypothesis is that generating a plausible objection to
 while verifying it against the paper, the data and the code version costs hours. This repository measures both
 sides of that asymmetry.
 
-Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh (FAU Erlangen-Nürnberg); further co-authors open.
+Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer (FAU Erlangen-Nürnberg); further co-authors open.
 
 ## Ground rules
 
 - **No link to any running case.** The study rests only on published evidence and on our own measurements.
-- **Nothing is sent to authors or journals.** The generated objections stay inside this project. The study design
-  is checked with the FAU ethics committee before the main run.
-- **Open material only.** The sampled papers are open access, with public code and data. Their authors are not
-  identified in any output.
+- **Nothing reaches authors without consent, and nothing reaches journals.** Authors are first invited without any
+  objection; objections are generated and sent only after they consent, are disclosed as AI-generated, and authors
+  may withdraw at any time. The FAU ethics committee and data protection officer approve the design first.
+- **Personal data stays private.** Author identities, correspondence and objection texts are kept on one machine
+  outside any git repository; public files use pseudonymous paper IDs and aggregate results.
 - **No secrets in the repository.** Tokens are read at runtime from key files outside the repository (see below).
 
 ## The study
 
-LLM agents generate critical comments on 50–100 open papers that publish code and data. For every objection we
-record the generation cost: wall time, prompt and completion tokens, and money at list price. Domain experts then
-verify each objection against the paper, the data and the code. They record the verification time and a verdict:
-valid, rests on an assumption the paper did not make, misreading, or other. The outcomes are the ratio of
-verification cost to generation cost, and the share of objections that are convincing but do not apply.
+The full design is in [`study/PROTOCOL.md`](study/PROTOCOL.md) (draft, to be registered on OSF). In short: we invite
+the authors of 300–400 papers that a letter mill would find attractive (recent, visible, in journals that publish
+Matters Arising) to take part. For the 50–60 papers whose authors consent, three strong models generate
+objections in four conditions (single prompt, agentic with code and data, best-of-n mill pipeline, substantiated
+with quotes). All objections are disclosed as AI-generated. The authors verify a subset with a timer in a page on
+this repository's GitHub Pages site and return the result file by e-mail. A calibrated panel of LLM judges rates
+every objection, as in our earlier reviews. An observational part tests on published letters whether named,
+public critique makes mill-like behaviour visible (out-of-field topics, volume). Participating authors are
+invited as co-authors.
 
-The planned steps are:
-
-1. Write the protocol: sampling frame for the papers, generation prompts and agent set-up, verdict categories,
-   time-recording procedure for the experts. Ask the FAU ethics committee.
-2. Select the papers through OpenAlex and Unpaywall (open access, linked code and data repositories).
-3. Pilot on five papers to calibrate prompts and to measure first generation and verification costs.
-4. Freeze the protocol, the prompts and the price snapshot; run the generation on all papers and models.
-5. Expert verification, blinded to the generating model.
-6. Analysis and manuscript. Candidate venues: Nature Human Behaviour, Research Integrity and Peer Review, Nature
-   Analysis.
+Personal data, objection texts and correspondence never enter this repository; they stay on one machine
+outside any git repository.
 
 ## Models and compute
 
@@ -106,6 +103,7 @@ the paper.
 | `config/` | endpoint template (`endpoints.toml` is local and gitignored) |
 | `data/prices/` | OpenRouter price snapshots |
 | `data/llm_calls/` | cost ledger of every LLM call |
+| `study/PROTOCOL.md` | study protocol (hypotheses, sampling, generation, verification, judges, consent, data handling) |
 | `docs/OPENMATH.md` | procedure for the Open Math OS browser route |
 | `paper/STYLE.md`, `paper/DRAFTING.md`, `paper/ACKNOWLEDGEMENTS.md` | voice, drafting procedure, required acknowledgements |
 | `background/` | research dossier (public sources, 1 Dec 2026) |
