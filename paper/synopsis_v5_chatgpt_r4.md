@@ -2,7 +2,7 @@ Letter mills and the abuse of scientific self-correction
 
 Nature Perspective — presubmission synopsis
 
-Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer, Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara and Andreas Maier
+Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer, Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara, Patrick Krauss and Andreas Maier
 
 Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), Erlangen, Germany
 
