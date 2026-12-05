@@ -21,3 +21,9 @@ and verdict (valid / rests on an assumption the paper did not make / misreading 
 cost to verify, and the share of convincing-but-inapplicable objections. Nothing is sent to authors or journals.
 Check with the FAU ethics committee. Venue: Nature Human Behaviour, Research Integrity and Peer Review, or Nature
 Analysis.
+
+## Drafting log
+
+- 2026-12-05 synopsis v1 (Claude) → ChatGPT 6 Pro round 1 (brief `gpt/brief_r1.md`: Andreas's words, Nature's
+  Perspective rules, synopsis v1, findings, blog post) → `synopsis_v2_chatgpt_r1.md`. Further edits in the same
+  ChatGPT conversation: https://chatgpt.com/c/6b13fea6-05e4-83ed-bce0-e90552a6a233
