@@ -1,0 +1,48 @@
+# Pilot papers: our own work, one verifier each. Excluded from the main analysis.
+# Chosen 2026-12-05 from OpenAlex as appealing targets (visible journals, recent, open access, public code).
+
+[[paper]]
+id = "P1"
+doi = "10.1038/s41467-024-45879-8"
+title = "Large language models streamline automated machine learning for clinical studies"
+journal = "Nature Communications"
+year = 2024
+repo = "https://github.com/tayebiarasteh/LLMmed"
+verifier = "Soroosh Tayebi Arasteh"
+
+[[paper]]
+id = "P2"
+doi = "10.1038/s43856-024-00462-6"
+title = "Preserving fairness and diagnostic accuracy in private large-scale AI models for medical imaging"
+journal = "Communications Medicine"
+year = 2024
+repo = "https://github.com/tayebiarasteh/DP_CXR"
+verifier = "Soroosh Tayebi Arasteh"
+
+[[paper]]
+id = "P3"
+doi = "10.1016/j.patter.2026.101639"
+title = "Retrieval-augmented reasoning reshapes collective reliability in text-based radiology question answering"
+journal = "Patterns"
+year = 2026
+repo = "https://github.com/sopajeta/RaR"
+verifier = "Sebastian Wind"
+
+[[paper]]
+id = "P4"
+doi = "10.1117/1.jmi.13.2.024004"
+title = "Filter2Noise: a framework for interpretable and zero-shot low-dose CT image denoising"
+journal = "Journal of Medical Imaging"
+year = 2026
+repo = "https://github.com/sypsyp97/Filter2Noise"
+arxiv = "2504.13519v2"  # SPIE blocks scripted PDF download; preprint used, may differ from the version of record
+verifier = "Siming Bayer"
+
+[[paper]]
+id = "P5"
+doi = "10.1038/s41598-022-19045-3"
+title = "Deep learning-based patient re-identification is able to exploit the biometric nature of medical chest X-ray data"
+journal = "Scientific Reports"
+year = 2022
+repo = "https://github.com/kaipackhaeuser/CXR-Patient-ReID"
+verifier = "Andreas Maier"

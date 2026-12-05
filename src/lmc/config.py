@@ -76,3 +76,26 @@ def mailto() -> str:
     if not value:
         raise ConfigError("no contact address: set LMC_MAILTO or [metadata].mailto in config/endpoints.toml")
     return value
+
+
+def private_dir() -> Path:
+    """Private store for personal data, objection texts and full texts (outside any git repository)."""
+
+    path = Path(os.environ.get("LMC_PRIVATE", Path.home() / "LetterMillCosts-private")).expanduser()
+    if (REPO in path.resolve().parents) or path.resolve() == REPO:
+        raise ConfigError(f"private store {path} must lie outside the repository")
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def tdm_key(section: str, field: str) -> str:
+    """Publisher TDM key from the local TDM file ($LMC_TDM_CONFIG, default ~/.config/amlr/tdm_api.toml)."""
+
+    path = Path(os.environ.get("LMC_TDM_CONFIG", Path.home() / ".config" / "amlr" / "tdm_api.toml")).expanduser()
+    if not path.exists():
+        raise ConfigError(f"no TDM key file at {path}")
+    with path.open("rb") as fh:
+        value = str(tomllib.load(fh).get(section, {}).get(field, "")).strip()
+    if not value:
+        raise ConfigError(f"{path} has no [{section}].{field}")
+    return value

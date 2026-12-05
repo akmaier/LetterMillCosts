@@ -1,8 +1,9 @@
 # Study protocol — the cost asymmetry of letter mills
 
-Draft v0.1, 2026-12-05. Status: for discussion among the authors; to be frozen (SHA-256 manifest) and
-registered on OSF before the main run, and submitted to the FAU ethics committee and the FAU data
-protection officer before any author is contacted.
+Draft v0.2, 2026-12-05. Status: the design is being fixed by a pilot on the authors' own papers
+(`study/pilot/`). It is then submitted to the ethics committee of FAU at the University Hospital Erlangen
+(UKER) and to the FAU data protection officer, frozen (SHA-256 manifest) and registered on OSF. No author
+outside the study team is contacted before the ethics approval.
 
 Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer (FAU Erlangen-Nürnberg);
 participating authors of the target papers are invited as co-authors (§7).
@@ -120,7 +121,7 @@ no individual is named or ranked.
   happens to data collected up to the withdrawal (to be decided with the ethics committee: deletion, or
   anonymised aggregate use). Withdrawals and their stage are reported.
 - No objection text and no paper identity is published without the author's explicit consent.
-- Invitations are sent in batches, each released by Andreas Maier.
+- Invitations are sent by Andreas Maier, only after ethics approval.
 
 ## 7. Authorship and openness
 
@@ -143,7 +144,8 @@ any cloud service.
 ## 9. Analysis
 
 - Primary: ratio of median verification time to median generation time, and of verification cost (author
-  hours at a stated hourly rate) to generation cost (list price), with bootstrap confidence intervals
+  hours priced with the regional rates of `study/HOURLY_RATES.md`, central value with low–high range) to
+  generation cost (OpenRouter list price), with bootstrap confidence intervals
   clustered by paper. Times capped at 60 minutes are treated as censored.
 - Verdict distribution per model and condition (H2, H4, H5); plausibility versus validity, as ROC AUC
   (H3); verification time by verdict.
@@ -158,8 +160,6 @@ used; disclosure of AI-assisted drafting. Wording in `paper/ACKNOWLEDGEMENTS.md`
 
 ## 11. Open points
 
-- Hourly rate for author time (e.g. TV-L E13/E14 employer cost, or an international postdoc rate).
-- Number of objections per author and the time cap, after the pilot.
-- Ethics committee decision on data after withdrawal.
-- Whether the invitation is sent from Andreas' address or a study address.
+- Number of objections per author and the time cap: fixed after the pilot.
+- Handling of data after withdrawal: decided with the UKER ethics committee.
 - Siming Bayer's earlier proposals to be integrated.

@@ -13,7 +13,7 @@ Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer (FA
 - **No link to any running case.** The study rests only on published evidence and on our own measurements.
 - **Nothing reaches authors without consent, and nothing reaches journals.** Authors are first invited without any
   objection; objections are generated and sent only after they consent, are disclosed as AI-generated, and authors
-  may withdraw at any time. The FAU ethics committee and data protection officer approve the design first.
+  may withdraw at any time. The ethics committee (FAU, at UKER) and the FAU data protection officer approve the design first.
 - **Personal data stays private.** Author identities, correspondence and objection texts are kept on one machine
   outside any git repository; public files use pseudonymous paper IDs and aggregate results.
 - **No secrets in the repository.** Tokens are read at runtime from key files outside the repository (see below).
@@ -69,7 +69,11 @@ needs from the ActiveMatterLivingReview pipeline and adds the cost accounting.
 | `llm.py` | `chat(alias, system, user, tag=...)` with retries; every call appended to the ledger `data/llm_calls/<date>.jsonl` (tokens, time, model, tag; no text); `log_browser(...)` for Open Math OS calls |
 | `models.py` | the study models: endpoint, model ID, OpenRouter ID |
 | `prices.py` | dated OpenRouter price snapshots and cost per ledger row |
-| `metadata.py` | polite Crossref, OpenAlex and Unpaywall access for selecting papers and fetching open full texts |
+| `metadata.py` | polite Crossref, OpenAlex and Unpaywall access for selecting papers |
+| `fulltext.py` | open-access full texts (Unpaywall PDF, Elsevier API, arXiv) into the private store; code links |
+| `generate.py` | objections in four conditions: A single prompt, S substantiated, C mill pipeline, B agent with read access to the code |
+| `judge.py` | LLM judge panel (gpt-oss-120b, Qwen3.6, Kimi K3.1 Pro) with read access to paper and code |
+| `verify.py` | blinded, randomised bundles for the verification page (`docs/verify/`) and import of returned results |
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
@@ -80,6 +84,10 @@ export LMC_MAILTO=you@your-institution.org                # contact address for 
 .venv/bin/lmc prices           # save today's OpenRouter price snapshot
 .venv/bin/lmc ping deepseek-v4-flash
 .venv/bin/lmc ledger           # tokens, time and list-price cost per model and tag
+.venv/bin/lmc generate         # pilot: objections for study/pilot/papers.toml (private store)
+.venv/bin/lmc judge            # LLM judge panel on the generated objections
+.venv/bin/lmc bundle           # verification bundles, one per paper, sent to the verifiers by e-mail
+.venv/bin/lmc import-results ~/Downloads/results-*.json
 .venv/bin/pytest -q
 ```
 
@@ -103,6 +111,10 @@ the paper.
 | `config/` | endpoint template (`endpoints.toml` is local and gitignored) |
 | `data/prices/` | OpenRouter price snapshots |
 | `data/llm_calls/` | cost ledger of every LLM call |
+| `study/pilot/papers.toml` | the five pilot papers (our own work) |
+| `study/prompts/` | generation and judge prompts (frozen after the pilot) |
+| `study/HOURLY_RATES.md` | hourly rates of academic time in Europe, the US and Asia, with sources |
+| `docs/verify/` | the verification page (runs in the browser, sends nothing) |
 | `study/PROTOCOL.md` | study protocol (hypotheses, sampling, generation, verification, judges, consent, data handling) |
 | `docs/OPENMATH.md` | procedure for the Open Math OS browser route |
 | `paper/STYLE.md`, `paper/DRAFTING.md`, `paper/ACKNOWLEDGEMENTS.md` | voice, drafting procedure, required acknowledgements |

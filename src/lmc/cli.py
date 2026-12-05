@@ -80,6 +80,76 @@ def cmd_ledger(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_generate(a: argparse.Namespace) -> int:
+    import concurrent.futures as cf
+    from pathlib import Path
+    from . import generate as g
+
+    papers = [p for p in g.load_papers(Path(a.papers)) if not a.only or p["id"] in a.only.split(",")]
+    jobs = [(p, m, c) for p in papers for m in a.models.split(",") for c in a.conditions.split(",")]
+    print(f"{len(jobs)} objections to generate ({a.run})")
+
+    def one(job):
+        p, m, c = job
+        try:
+            g.generate(p, m, c, a.run, force=a.force)
+            return f"ok    {p['id']} {m} {c}"
+        except Exception as e:  # noqa: BLE001 - report and continue
+            return f"FAIL  {p['id']} {m} {c}: {type(e).__name__}: {str(e)[:200]}"
+
+    # parallel across models (different endpoints), sequential within a model to respect rate limits
+    by_model: dict[str, list] = {}
+    for j in jobs:
+        by_model.setdefault(j[1], []).append(j)
+    with cf.ThreadPoolExecutor(max_workers=len(by_model)) as ex:
+        futs = [ex.submit(lambda js: [print(one(j), flush=True) for j in js], js) for js in by_model.values()]
+        for f in futs:
+            f.result()
+    return 0
+
+
+def cmd_bundle(a: argparse.Namespace) -> int:
+    from pathlib import Path
+    from . import generate as g, verify
+    for p in g.load_papers(Path(a.papers)):
+        if not a.only or p["id"] in a.only.split(","):
+            print(verify.make_bundle(p, a.run, time_cap_minutes=a.cap))
+    return 0
+
+
+def cmd_import(a: argparse.Namespace) -> int:
+    from pathlib import Path
+    from . import verify
+    for f in a.files:
+        print(verify.import_results(Path(f)))
+    return 0
+
+
+def cmd_judge(a: argparse.Namespace) -> int:
+    import concurrent.futures as cf
+    from pathlib import Path
+    from . import generate as g, judge as jd
+    papers = [p for p in g.load_papers(Path(a.papers)) if not a.only or p["id"] in a.only.split(",")]
+    judges = a.judges.split(",")
+    jobs = {j: [] for j in judges}
+    for p in papers:
+        for f in sorted((config.private_dir() / a.run / "objections" / p["id"]).glob("*.json")):
+            for j in judges:
+                jobs[j].append((p, f, j))
+
+    def worker(js):
+        for p, f, j in js:
+            try:
+                r = jd.judge_one(p, f, j, a.run)
+                print(f"ok    {p['id']} {f.stem} {j}: {r['verdict']}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"FAIL  {p['id']} {f.stem} {j}: {type(e).__name__}: {str(e)[:200]}", flush=True)
+
+    with cf.ThreadPoolExecutor(max_workers=len(judges)) as ex:
+        list(ex.map(worker, jobs.values()))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="lmc")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -90,9 +160,29 @@ def main(argv: list[str] | None = None) -> int:
     ping.add_argument("alias", choices=sorted(a for a, m in models.MODELS.items() if m.route == "api"))
     led = sub.add_parser("ledger", help="sum tokens, time and list-price cost from the ledger")
     led.add_argument("--tag", default="")
+    gen = sub.add_parser("generate", help="generate objections (written to the private store)")
+    gen.add_argument("--papers", default="study/pilot/papers.toml")
+    gen.add_argument("--run", default="pilot")
+    gen.add_argument("--models", default="deepseek-v4-flash,nemotron-3-ultra,mistral-large-4")
+    gen.add_argument("--conditions", default="A,S,C,B")
+    gen.add_argument("--only", default="", help="comma-separated paper IDs")
+    gen.add_argument("--force", action="store_true")
+    bun = sub.add_parser("bundle", help="make verification bundles (private store)")
+    bun.add_argument("--papers", default="study/pilot/papers.toml")
+    bun.add_argument("--run", default="pilot")
+    bun.add_argument("--only", default="")
+    bun.add_argument("--cap", type=int, default=60, help="time cap per objection in minutes")
+    imp = sub.add_parser("import-results", help="import results files returned by verifiers")
+    imp.add_argument("files", nargs="+")
+    jdg = sub.add_parser("judge", help="LLM judge panel on generated objections (private store)")
+    jdg.add_argument("--papers", default="study/pilot/papers.toml")
+    jdg.add_argument("--run", default="pilot")
+    jdg.add_argument("--only", default="")
+    jdg.add_argument("--judges", default="gpt-oss-120b,qwen3.6-35b,kimi-k3.1-pro")
     a = ap.parse_args(argv)
     return {"check": cmd_check, "models": cmd_models, "prices": cmd_prices, "ping": cmd_ping,
-            "ledger": cmd_ledger}[a.cmd](a)
+            "ledger": cmd_ledger, "generate": cmd_generate,
+            "bundle": cmd_bundle, "import-results": cmd_import, "judge": cmd_judge}[a.cmd](a)
 
 
 if __name__ == "__main__":

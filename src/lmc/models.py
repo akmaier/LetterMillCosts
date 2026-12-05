@@ -21,6 +21,7 @@ class Model:
     openrouter_id: str     # ID on https://openrouter.ai/api/v1/models for pricing
     price_note: str = ""
     route: str = "api"     # "api": called by lmc.llm.chat; "browser": chat UI driven in Chrome
+    stream: bool = False   # stream the response (long reasoning requests otherwise drop idle connections)
 
 
 MODELS: dict[str, Model] = {m.alias: m for m in [
@@ -33,7 +34,7 @@ MODELS: dict[str, Model] = {m.alias: m for m in [
     Model("nemotron-3-ultra", "nim", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3-ultra-550b-a55b"),
     Model("kimi-k3.1-pro", "nim", "moonshotai/kimi-k3.1-pro", "moonshotai/kimi-k3.1-pro"),
     Model("mistral-large-4", "nim", "mistralai/mistral-large-4-1t-a52b", "mistralai/mistral-large-4-0",
-          price_note="check that OpenRouter's mistral-large-4-0 is the same 1T-A52B checkpoint"),
+          price_note="check that OpenRouter's mistral-large-4-0 is the same 1T-A52B checkpoint", stream=True),
     # Open Math OS (os.openmathmodel.org): chat UI only, no API key; driven by Claude in Chrome
     # (docs/OPENMATH.md) and logged with lmc.llm.log_browser. Tokens are estimated from text.
     Model("mistral-large-4-openmath", "openmath", "Mistral Large 4.0", "mistralai/mistral-large-4-0",

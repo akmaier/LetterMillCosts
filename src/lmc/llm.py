@@ -32,16 +32,22 @@ def client_for(alias: str, *, timeout_s: float = 600, transport: Transport | Non
         return Client(base_url="http://test", api_key="test", model=m.model_id, timeout_seconds=timeout_s,
                       transport=transport)
     ep = config.endpoint(m.endpoint)
-    return Client(base_url=ep.base_url, api_key=ep.api_key, model=m.model_id, timeout_seconds=timeout_s)
+    return Client(base_url=ep.base_url, api_key=ep.api_key, model=m.model_id, timeout_seconds=timeout_s,
+                  stream=m.stream)
 
 
-def chat(alias: str, system: str, user: str, *, tag: str = "", temperature: float = 0.0,
-         max_tokens: int = 16384, retries: int = 4, client: Client | None = None,
-         ledger: Path | None = None, extra: dict[str, Any] | None = None) -> Response:
+def chat(alias: str, system: str, user: str, **kw: Any) -> Response:
     """One chat turn with model `alias`; the successful call is appended to the ledger."""
 
+    return chat_messages(alias, [{"role": "system", "content": system}, {"role": "user", "content": user}], **kw)
+
+
+def chat_messages(alias: str, messages: list[dict[str, str]], *, tag: str = "", temperature: float = 0.0,
+                  max_tokens: int = 16384, retries: int = 8, client: Client | None = None,
+                  ledger: Path | None = None, extra: dict[str, Any] | None = None) -> Response:
+    """A chat call with a full message list (multi-turn agents); logged like `chat`."""
+
     client = client or client_for(alias)
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     t_start = time.monotonic()
     for attempt in range(retries + 1):
         try:
@@ -50,7 +56,7 @@ def chat(alias: str, system: str, user: str, *, tag: str = "", temperature: floa
         except RateLimit as e:
             if attempt == retries:
                 raise
-            time.sleep(e.retry_after_seconds or 10 * 2**attempt)
+            time.sleep(e.retry_after_seconds or min(300, 15 * 2**attempt))
         except Timeout:
             if attempt == retries:
                 raise
