@@ -1,5 +1,7 @@
 # Plan — two outputs
 
+**Authors of both papers** (Andreas, 2026-12-05: group leaders involved): Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer, Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara, Andreas Maier.
+
 ## 1. Nature Perspective (synopsis first)
 
 See `synopsis_draft_v1.md`. Nature: Perspectives may be submitted unsolicited as a synopsis plus a 300–500-word
