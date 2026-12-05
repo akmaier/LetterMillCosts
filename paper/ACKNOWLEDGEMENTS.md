@@ -19,6 +19,10 @@ Also acknowledge, in the same section:
 
 - **NVIDIA** for free access to models through the NVIDIA API catalog (build.nvidia.com), if NIM
   models (e.g. Nemotron) are used in the final runs.
+- **Open Math Model initiative** for access to Mistral Large 4.0 through the Open Math OS workspace
+  (<https://www.openmathmodel.org>), if the browser route (`docs/OPENMATH.md`) is used. Wording used
+  in the rita paper: "…and thank the Open Math Model initiative for providing access to Mistral
+  Large 4.0 through the Open Math OS workspace."
 - **AI-assisted drafting**: the prose was drafted with ChatGPT (OpenAI) under the authors'
   direction and checked and revised by the authors (`DRAFTING.md`); state it as the journal's AI
   policy requires.

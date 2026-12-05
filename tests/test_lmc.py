@@ -34,3 +34,13 @@ def test_endpoint_repr_hides_key():
 
 def test_parse_json_with_think():
     assert llm.parse_json_object('<think>{"verdict": 1}</think> ```json\n{"verdict": 2}\n```', "verdict") == {"verdict": 2}
+
+
+def test_browser_route(tmp_path):
+    import pytest
+    with pytest.raises(ValueError):
+        llm.client_for("mistral-large-4-openmath")
+    ledger = tmp_path / "b.jsonl"
+    row = llm.log_browser("mistral-large-4-openmath", "x" * 400, "y" * 80, 42.0, tag="pilot:1", ledger=ledger)
+    assert (row["prompt_tokens"], row["completion_tokens"], row["tokens_estimated"]) == (100, 20, True)
+    assert json.loads(ledger.read_text())["endpoint"] == "openmath"

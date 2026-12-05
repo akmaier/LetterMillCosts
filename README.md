@@ -38,10 +38,10 @@ The planned steps are:
 
 ## Models and compute
 
-The language models run on two endpoints that are free for us. **The LLM compute is provided by NHR@FAU, the
+The language models run on routes that are free for us. **The LLM compute is provided by NHR@FAU, the
 Erlangen National High Performance Computing Center; NHR@FAU must be acknowledged in every paper from this
 repository** (wording in [`paper/ACKNOWLEDGEMENTS.md`](paper/ACKNOWLEDGEMENTS.md)). NVIDIA NIM adds further models
-at no cost. We prefer the strongest available models, because a letter mill would use them too.
+at no cost, and the Open Math Model initiative gives us Mistral Large 4.0 in its Open Math OS chat workspace. We prefer the strongest available models, because a letter mill would use them too.
 
 | Alias | Endpoint | Model | OpenRouter list price, USD per M tokens in / out (2026-12-05) |
 |---|---|---|---|
@@ -51,8 +51,11 @@ at no cost. We prefer the strongest available models, because a letter mill woul
 | `nemotron-3-ultra` | NVIDIA NIM | nvidia/nemotron-3-ultra-550b-a55b | 0.50 / 2.15 |
 | `kimi-k3.1-pro` | NVIDIA NIM | moonshotai/kimi-k3.1-pro | 0.253 / 8.80 |
 | `mistral-large-4` | NVIDIA NIM | mistralai/mistral-large-4-1t-a52b | 0.70 / 2.10 (mapping to be confirmed) |
+| `mistral-large-4-openmath` | Open Math OS (browser) | Mistral Large 4.0 | 0.70 / 2.10 (tokens estimated) |
 
-All six models answered on 2026-12-05 (`lmc models`). DeepSeek V4 Pro, the strongest DeepSeek model, is served on
+The six API models answered on 2026-12-05 (`lmc models`). Open Math OS has no API: it is driven by Claude in
+Chrome in a signed-in session and logged with `lmc.llm.log_browser`, with token counts estimated from the text and
+hidden reasoning not counted ([`docs/OPENMATH.md`](docs/OPENMATH.md)). DeepSeek V4 Pro, the strongest DeepSeek model, is served on
 neither free endpoint; it is only available through a paid route. Money cost is not what we pay but what a letter
 mill would pay: each call is priced with the OpenRouter list price of the same model, from a dated snapshot in
 `data/prices/`.
@@ -66,7 +69,7 @@ needs from the ActiveMatterLivingReview pipeline and adds the cost accounting.
 |---|---|
 | `config.py` | endpoints and key files; keys are read at runtime and never printed |
 | `gateway.py` | OpenAI-compatible chat client returning token usage (incl. reasoning tokens) and wall time |
-| `llm.py` | `chat(alias, system, user, tag=...)` with retries; every call appended to the ledger `data/llm_calls/<date>.jsonl` (tokens, time, model, tag; no text) |
+| `llm.py` | `chat(alias, system, user, tag=...)` with retries; every call appended to the ledger `data/llm_calls/<date>.jsonl` (tokens, time, model, tag; no text); `log_browser(...)` for Open Math OS calls |
 | `models.py` | the study models: endpoint, model ID, OpenRouter ID |
 | `prices.py` | dated OpenRouter price snapshots and cost per ledger row |
 | `metadata.py` | polite Crossref, OpenAlex and Unpaywall access for selecting papers and fetching open full texts |
@@ -103,5 +106,6 @@ the paper.
 | `config/` | endpoint template (`endpoints.toml` is local and gitignored) |
 | `data/prices/` | OpenRouter price snapshots |
 | `data/llm_calls/` | cost ledger of every LLM call |
+| `docs/OPENMATH.md` | procedure for the Open Math OS browser route |
 | `paper/STYLE.md`, `paper/DRAFTING.md`, `paper/ACKNOWLEDGEMENTS.md` | voice, drafting procedure, required acknowledgements |
 | `background/` | research dossier (public sources, 1 Dec 2026) |

@@ -26,6 +26,8 @@ _SERVER_ERROR = re.compile(r"HTTP 5\d\d")
 
 def client_for(alias: str, *, timeout_s: float = 600, transport: Transport | None = None) -> Client:
     m = models.get(alias)
+    if m.route != "api":
+        raise ValueError(f"{alias} is a {m.route} route; drive it in Chrome and log it with log_browser()")
     if transport is not None:
         return Client(base_url="http://test", api_key="test", model=m.model_id, timeout_seconds=timeout_s,
                       transport=transport)
@@ -79,6 +81,41 @@ def _log(alias: str, client: Client, resp: Response, *, tag: str, attempts: int,
            "finish_reason": resp.finish_reason, "request_sha256": request_sha256}
     with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row) + "\n")
+
+
+def estimate_tokens(text: str) -> int:
+    """Rough token count for browser routes (about 4 characters per token for English text)."""
+
+    return max(1, round(len(text) / 4)) if text else 0
+
+
+def log_browser(alias: str, prompt: str, reply: str, seconds: float, *, tag: str = "",
+                reasoning_shown: str = "", ledger: Path | None = None) -> dict:
+    """Ledger row for a call made in a chat UI (e.g. Open Math OS), where no usage is reported.
+
+    `prompt` is everything sent (system instruction included), `reply` the visible answer and
+    `reasoning_shown` any visible reasoning trace. Token counts are estimates; hidden reasoning is
+    not counted, so list-price costs of browser rows are lower bounds. `seconds` is the measured
+    time from sending to the end of the reply.
+    """
+
+    m = models.get(alias)
+    if m.route != "browser":
+        raise ValueError(f"{alias} is an API route; use chat()")
+    now = dt.datetime.now(dt.timezone.utc)
+    path = ledger or LEDGER_DIR / f"{now:%Y-%m-%d}.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    row = {"ts": now.isoformat(timespec="seconds"), "alias": alias, "endpoint": m.endpoint,
+           "model_id": m.model_id, "served_model": m.model_id, "tag": tag,
+           "prompt_tokens": estimate_tokens(prompt),
+           "completion_tokens": estimate_tokens(reply) + estimate_tokens(reasoning_shown),
+           "reasoning_tokens": estimate_tokens(reasoning_shown), "seconds": round(seconds, 3),
+           "seconds_total": round(seconds, 3), "attempts": 1, "finish_reason": "browser",
+           "tokens_estimated": True,
+           "request_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+    return row
 
 
 _THINK = re.compile(r"<think>.*?</think>|\[THINK\].*?\[/THINK\]", re.DOTALL | re.IGNORECASE)

@@ -35,8 +35,11 @@ def cmd_models(_: argparse.Namespace) -> int:
         served = Client(base_url=ep.base_url, api_key=ep.api_key, model="").list_models()
         print(f"[{name}] {len(served)} models")
         for m in models.MODELS.values():
-            if m.endpoint == name:
+            if m.endpoint == name and m.route == "api":
                 print(f"  {'OK     ' if m.model_id in served else 'MISSING'} {m.alias:20s} {m.model_id}")
+    for m in models.MODELS.values():
+        if m.route == "browser":
+            print(f"[{m.endpoint}] browser route (not checkable by API): {m.alias} = {m.model_id}")
     return 0
 
 
@@ -84,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("models", help="check that the study models are served on their endpoints")
     sub.add_parser("prices", help="save an OpenRouter price snapshot for the study models")
     ping = sub.add_parser("ping", help="one short call to a model, logged to the ledger")
-    ping.add_argument("alias", choices=sorted(models.MODELS))
+    ping.add_argument("alias", choices=sorted(a for a, m in models.MODELS.items() if m.route == "api"))
     led = sub.add_parser("ledger", help="sum tokens, time and list-price cost from the ledger")
     led.add_argument("--tag", default="")
     a = ap.parse_args(argv)
