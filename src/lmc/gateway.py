@@ -1,0 +1,117 @@
+"""Small OpenAI-compatible chat client (NHR@FAU gateway, NVIDIA NIM, any compatible endpoint).
+
+Adapted from the `amlr` package of ActiveMatterLivingReview; extended to return token usage and
+wall time, which the cost study needs. Standard library only.
+"""
+
+from __future__ import annotations
+
+import json
+import socket
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+
+class ClientError(RuntimeError):
+    pass
+
+
+class RateLimit(ClientError):
+    def __init__(self, message: str, retry_after_seconds: int | None = None) -> None:
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
+
+
+class Timeout(ClientError):
+    pass
+
+
+@dataclass(frozen=True)
+class Usage:
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    reasoning_tokens: int = 0   # part of completion_tokens where the endpoint reports it
+
+    @classmethod
+    def from_raw(cls, raw: dict[str, Any]) -> "Usage":
+        u = raw.get("usage") or {}
+        details = u.get("completion_tokens_details") or {}
+        return cls(int(u.get("prompt_tokens") or 0), int(u.get("completion_tokens") or 0),
+                   int(details.get("reasoning_tokens") or 0))
+
+
+@dataclass(frozen=True)
+class Response:
+    content: str
+    reasoning: str
+    finish_reason: str
+    model: str
+    usage: Usage
+    seconds: float
+    raw: dict[str, Any] = field(repr=False)
+
+
+Transport = Callable[[str, dict[str, str], bytes, float], dict[str, Any]]
+
+
+class Client:
+    """Chat client bound to one endpoint and one model. Reads no credentials itself."""
+
+    def __init__(self, *, base_url: str, api_key: str, model: str, timeout_seconds: float = 300.0,
+                 transport: Transport | None = None) -> None:
+        self.base_url = base_url.rstrip("/")
+        self._api_key = api_key
+        self.model = model
+        self.timeout_seconds = timeout_seconds
+        self.transport = transport
+
+    def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.0, max_tokens: int = 8192,
+             extra: dict[str, Any] | None = None) -> Response:
+        payload = {"model": self.model, "messages": messages, "temperature": temperature,
+                   "max_tokens": max_tokens, **(extra or {})}
+        body = json.dumps(payload).encode("utf-8")
+        headers = {"Authorization": f"Bearer {self._api_key}", "Content-Type": "application/json",
+                   "Accept": "application/json"}
+        url = f"{self.base_url}/chat/completions"
+        t0 = time.monotonic()
+        data = (self.transport(url, headers, body, self.timeout_seconds) if self.transport
+                else self._post(url, headers, body))
+        return self._parse(data, time.monotonic() - t0)
+
+    def list_models(self) -> list[str]:
+        req = urllib.request.Request(f"{self.base_url}/models",
+                                     headers={"Authorization": f"Bearer {self._api_key}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return sorted(m["id"] for m in json.load(r).get("data", []))
+
+    def _post(self, url: str, headers: dict[str, str], body: bytes) -> dict[str, Any]:
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            ra = exc.headers.get("Retry-After", "")
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            if exc.code in (429, 503):
+                raise RateLimit(f"HTTP {exc.code}: {detail}", int(ra) if ra.strip().isdigit() else None) from exc
+            raise ClientError(f"HTTP {exc.code}: {detail}") from exc
+        except (TimeoutError, socket.timeout) as exc:
+            raise Timeout(f"timed out after {self.timeout_seconds:g}s") from exc
+        except urllib.error.URLError as exc:
+            raise ClientError(f"request failed: {exc}") from exc
+        except json.JSONDecodeError as exc:
+            raise ClientError(f"invalid JSON: {exc}") from exc
+
+    def _parse(self, data: dict[str, Any], seconds: float) -> Response:
+        choices = data.get("choices") or []
+        if not choices:
+            raise ClientError(f"response had no choices: {str(data)[:300]}")
+        msg = choices[0].get("message") or {}
+        reasoning = str(msg.get("reasoning_content") or msg.get("reasoning") or "")
+        return Response(content=str(msg.get("content") or ""), reasoning=reasoning,
+                        finish_reason=str(choices[0].get("finish_reason") or ""),
+                        model=str(data.get("model") or self.model), usage=Usage.from_raw(data),
+                        seconds=seconds, raw=data)

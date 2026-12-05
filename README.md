@@ -1,107 +1,107 @@
 # LetterMillCosts
 
-This repository holds the plan, the supporting analyses and the manuscripts on *letter mills*: AI-generated
-post-publication critique used as a publication currency, and the cost it shifts onto the authors being
-challenged. The central claim is an asymmetry. Generating a plausible objection to a paper costs minutes and a few
-cents, while verifying it against the paper, the data and the code version costs the original authors hours.
+This repository holds the study on the cost asymmetry of *letter mills*: operations that use generative AI to
+produce post-publication critique (letters, comments, Matters Arising) at scale, while the original authors carry the
+cost of verifying it. Our hypothesis is that generating a plausible objection to a paper costs minutes and cents,
+while verifying it against the paper, the data and the code version costs hours. This repository measures both
+sides of that asymmetry.
 
 Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh (FAU Erlangen-Nürnberg); further co-authors open.
 
 ## Ground rules
 
-- **No link to any running case.** Both papers rest only on published evidence and on our own measurements.
-- **Public metadata only** for the supporting analyses (Crossref, OpenAlex). No personal data beyond published
-  author names is stored.
-- **Nothing is sent to authors or journals.** The objections generated in the cost study stay inside this
-  project. The study design is checked with the FAU ethics committee before it starts.
-- **No secrets in the repository.** Tokens stay in `~/.config/amlr/` (see below).
+- **No link to any running case.** The study rests only on published evidence and on our own measurements.
+- **Nothing is sent to authors or journals.** The generated objections stay inside this project. The study design
+  is checked with the FAU ethics committee before the main run.
+- **Open material only.** The sampled papers are open access, with public code and data. Their authors are not
+  identified in any output.
+- **No secrets in the repository.** Tokens are read at runtime from key files outside the repository (see below).
 
-## Outputs
+## The study
 
-### 1. Nature Perspective (synopsis first)
+LLM agents generate critical comments on 50–100 open papers that publish code and data. For every objection we
+record the generation cost: wall time, prompt and completion tokens, and money at list price. Domain experts then
+verify each objection against the paper, the data and the code. They record the verification time and a verdict:
+valid, rests on an assumption the paper did not make, misreading, or other. The outcomes are the ratio of
+verification cost to generation cost, and the share of objections that are convincing but do not apply.
 
-Working title: *Letter mills: how generative AI turns post-publication critique into a publication currency.*
-Nature accepts unsolicited Perspective proposals as a synopsis plus a 300–500-word outline; the format allows only
-minimal new research findings. The synopsis (`paper/synopsis_draft_v1.md`) defines letter mills, sets out a
-cost–reward model, traces the incentive chain through metadata, CV software and evaluation rules, reviews the
-evidence and its gaps, and proposes measures for editors, metadata providers, evaluators and integrity bodies.
+The planned steps are:
 
-Two minimal supporting analyses back it (`analysis/`, results in `data/`):
+1. Write the protocol: sampling frame for the papers, generation prompts and agent set-up, verdict categories,
+   time-recording procedure for the experts. Ask the FAU ethics committee.
+2. Select the papers through OpenAlex and Unpaywall (open access, linked code and data repositories).
+3. Pilot on five papers to calibrate prompts and to measure first generation and verification costs.
+4. Freeze the protocol, the prompts and the price snapshot; run the generation on all papers and models.
+5. Expert verification, blinded to the generating model.
+6. Analysis and manuscript. Candidate venues: Nature Human Behaviour, Research Integrity and Peer Review, Nature
+   Analysis.
 
-- **A1 Metadata typing.** How Matters Arising, their Replies and comments are registered in Crossref and OpenAlex,
-  compared with research articles in the same journals.
-- **A2 Trend in prestige formats.** Matters Arising per year 2018–2026 in Nature and Nature-family journals; share
-  of first authors whose first Nature-family item is a Matters Arising; authors with several in one year.
+## Models and compute
 
-### 2. Own study: the cost asymmetry (separate research paper)
+The language models run on two endpoints that are free for us. **The LLM compute is provided by NHR@FAU, the
+Erlangen National High Performance Computing Center; NHR@FAU must be acknowledged in every paper from this
+repository** (wording in [`paper/ACKNOWLEDGEMENTS.md`](paper/ACKNOWLEDGEMENTS.md)). NVIDIA NIM adds further models
+at no cost. We prefer the strongest available models, because a letter mill would use them too.
 
-LLM agents generate critical comments for 50–100 open papers with public code and data, and we record the
-generation cost (wall time, tokens, money). Domain experts then verify each objection against paper, data and code
-and record verification time and verdict (valid / rests on an assumption the paper did not make / misreading /
-other). The outcome is the ratio of cost to produce versus cost to verify, and the share of convincing but
-inapplicable objections. Candidate venues: Nature Human Behaviour, Research Integrity and Peer Review, Nature
-Analysis. Details in `paper/study_plan.md`.
+| Alias | Endpoint | Model | OpenRouter list price, USD per M tokens in / out (2026-12-05) |
+|---|---|---|---|
+| `deepseek-v4-flash` | NHR@FAU | deepseek-ai/DeepSeek-V4-Flash-0731 | 0.046 / 0.27 |
+| `gpt-oss-120b` | NHR@FAU | gpt-oss-120b | 0.09 / 0.36 |
+| `qwen3.6-35b` | NHR@FAU | Qwen/Qwen3.6-35B-A3B-FP8 | 0.109 / 0.815 |
+| `nemotron-3-ultra` | NVIDIA NIM | nvidia/nemotron-3-ultra-550b-a55b | 0.50 / 2.15 |
+| `kimi-k3.1-pro` | NVIDIA NIM | moonshotai/kimi-k3.1-pro | 0.253 / 8.80 |
+| `mistral-large-4` | NVIDIA NIM | mistralai/mistral-large-4-1t-a52b | 0.70 / 2.10 (mapping to be confirmed) |
+
+All six models answered on 2026-12-05 (`lmc models`). DeepSeek V4 Pro, the strongest DeepSeek model, is served on
+neither free endpoint; it is only available through a paid route. Money cost is not what we pay but what a letter
+mill would pay: each call is priced with the OpenRouter list price of the same model, from a dated snapshot in
+`data/prices/`.
+
+## Tooling (`lmc`)
+
+The repository is self-contained. The `lmc` package (`src/lmc/`, standard library only) replicates what the study
+needs from the ActiveMatterLivingReview pipeline and adds the cost accounting.
+
+| Module | Purpose |
+|---|---|
+| `config.py` | endpoints and key files; keys are read at runtime and never printed |
+| `gateway.py` | OpenAI-compatible chat client returning token usage (incl. reasoning tokens) and wall time |
+| `llm.py` | `chat(alias, system, user, tag=...)` with retries; every call appended to the ledger `data/llm_calls/<date>.jsonl` (tokens, time, model, tag; no text) |
+| `models.py` | the study models: endpoint, model ID, OpenRouter ID |
+| `prices.py` | dated OpenRouter price snapshots and cost per ledger row |
+| `metadata.py` | polite Crossref, OpenAlex and Unpaywall access for selecting papers and fetching open full texts |
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+cp config/endpoints.example.toml config/endpoints.toml   # gitignored; adjust key-file paths if needed
+export LMC_MAILTO=you@your-institution.org                # contact address for Crossref/OpenAlex/Unpaywall
+.venv/bin/lmc check            # endpoints and keys found (keys are not shown)
+.venv/bin/lmc models           # are the study models served?
+.venv/bin/lmc prices           # save today's OpenRouter price snapshot
+.venv/bin/lmc ping deepseek-v4-flash
+.venv/bin/lmc ledger           # tokens, time and list-price cost per model and tag
+.venv/bin/pytest -q
+```
+
+On the authors' machine the keys already exist and are only referenced: the NHR@FAU key in
+`~/.config/amlr/llm_api.toml`, the NVIDIA key in the `rita` project's `config/nvidia_api.toml`. On another machine,
+point `key_file` in `config/endpoints.toml` to your own files, or set `LMC_NHR_API_KEY` and `LMC_NIM_API_KEY`.
+
+## Writing
+
+The manuscript is drafted in ChatGPT, driven by Claude in Chrome, one section at a time, and every reply is checked
+against the result files before it is used. The procedure, the kickoff rules and the browser techniques are in
+[`paper/DRAFTING.md`](paper/DRAFTING.md). [`paper/STYLE.md`](paper/STYLE.md) (Andreas Maier's voice guide) is
+mandatory for every section. All drafting exchanges are archived in `paper/drafts/`, and the AI use is disclosed in
+the paper.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `paper/synopsis_draft_v1.md` | Perspective synopsis and outline for the editors |
-| `paper/study_plan.md` | plan for both outputs and the supporting analyses |
-| `paper/drafts/` | (planned) archive of every drafting request and reply from ChatGPT |
-| `paper/sections/`, `paper/main.tex` | (planned) manuscript, one file per section |
-| `paper/reference_check.md` | (planned) verification of every cited work |
-| `paper/document_check.md` | (planned) Nature formatting and policy compliance |
-| `paper/NUMBERS_OF_RECORD.md` | (planned) every number in the text with the script and file it comes from |
-| `analysis/` | scripts for A1/A2 (Crossref, OpenAlex) and later the cost study |
-| `data/` | outputs of the analyses |
-| `background/` | research dossier (public sources, 1 Dec 2026) and blog post (4 Dec 2026) |
-
-## Tools and credentials (reused from ActiveMatterLivingReview)
-
-The sibling repository `../ActiveMatterLivingReview` has everything this project needs; we reuse it rather than
-copy it.
-
-- **LLM access.** The `amlr` package (`pipeline/src/amlr/llm.py`: `client_for`, `chat`, `parse_json_object`)
-  talks to the NHR@FAU LLM gateway, an OpenAI-compatible endpoint, with several open-weight models. Install with
-  `pip install -e ../ActiveMatterLivingReview/pipeline` in a local `.venv`. Credentials are in
-  `~/.config/amlr/llm_api.toml`. The cost study uses this to generate objections and logs tokens per request.
-  The gateway is free to us, so money cost is computed from published commercial per-token prices and reported
-  with the price date.
-- **Bibliographic metadata.** Crossref and OpenAlex need no key but a contact address (`AMLR_MAILTO`).
-- **Full texts.** Elsevier, Wiley and Springer Nature TDM keys are in `~/.config/amlr/tdm_api.toml`; the
-  `amlr fulltext` routes and the browser tiers are described in `pipeline/BROWSER.md`. The cost study itself
-  uses open-access papers, so no subscriber text needs to go to an LLM endpoint.
-- **ChatGPT in Chrome.** The drafting procedure of `pipeline/BROWSER.md` §3 (Claude in Chrome driving one ChatGPT
-  conversation) is reused for writing, see below.
-
-## Writing process
-
-We write the way the UnderstandingVCS papers were written (`../UnderstandingVCS/xai_paper/`) and draft the prose in
-ChatGPT in Chrome, as in ActiveMatterLivingReview.
-
-1. **Storyline before prose.** The synopsis fixes the thesis, the section arc and the figures. A storyline change
-   edits the synopsis; a change to the analyses edits the study plan.
-2. **Voice.** `../UnderstandingVCS/xai_paper/STYLE.md` is mandatory for every section: plain topic sentences, no
-   lead-in labels, no bulleted prose, short sentences a non-native reader parses on first read, "Yet," and
-   "Hence," as connectors, calibrated hedging. Each section passes the STYLE.md §7 self-check before it is done.
-3. **Context bundle.** A folder `data/chatgpt_context/` holds what ChatGPT may use: the synopsis, the verified
-   reference list as BibTeX, the A1/A2 result tables, the figure list and STYLE.md.
-4. **Kickoff and drafting.** One ChatGPT conversation per manuscript. A kickoff message states the hard rules:
-   LaTeX only in one fenced block per section starting with a `% FILE:` marker; `\cite` keys only from the
-   BibTeX and `\todocite{}` otherwise; every number computed from the attached files; no claim about the running
-   case. Claude in Chrome sends one section request at a time (long requests pasted as attachments, send button
-   clicked by script, polling until the reply is complete, replies saved by Blob download).
-5. **Checks on every reply.** Citation keys, numbers and terms are compared with the context files; broad damage
-   is re-requested, not repaired by hand. Every exchange is archived in `paper/drafts/`.
-6. **Before submission.** Every reference is verified against a canonical source (`paper/reference_check.md`;
-   a hallucinated citation is fatal), every number traced (`paper/NUMBERS_OF_RECORD.md`), the Nature format and
-   policies checked (`paper/document_check.md`), and the AI use disclosed in the paper.
-
-## Next steps
-
-1. Finish A1/A2 on the Crossref/OpenAlex metadata and freeze the result tables.
-2. Settle the Perspective outline (300–500 words) with the co-authors and submit the synopsis.
-3. Build the ChatGPT context bundle and kickoff and draft the Perspective section by section.
-4. Write the protocol of the cost study, ask the FAU ethics committee, select the 50–100 papers and run a pilot
-   on five papers to measure generation and verification costs.
+| `src/lmc/`, `tests/` | tooling and its tests |
+| `config/` | endpoint template (`endpoints.toml` is local and gitignored) |
+| `data/prices/` | OpenRouter price snapshots |
+| `data/llm_calls/` | cost ledger of every LLM call |
+| `paper/STYLE.md`, `paper/DRAFTING.md`, `paper/ACKNOWLEDGEMENTS.md` | voice, drafting procedure, required acknowledgements |
+| `background/` | research dossier (public sources, 1 Dec 2026) |

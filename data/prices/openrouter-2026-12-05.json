@@ -1,0 +1,42 @@
+{
+  "source": "https://openrouter.ai/api/v1/models",
+  "date": "2026-12-05",
+  "models": {
+    "deepseek-v4-flash": {
+      "openrouter_id": "deepseek/deepseek-v4-flash-0731",
+      "usd_per_mtok_prompt": 0.0458,
+      "usd_per_mtok_completion": 0.27,
+      "price_note": ""
+    },
+    "gpt-oss-120b": {
+      "openrouter_id": "openai/gpt-oss-120b",
+      "usd_per_mtok_prompt": 0.09,
+      "usd_per_mtok_completion": 0.36,
+      "price_note": ""
+    },
+    "qwen3.6-35b": {
+      "openrouter_id": "qwen/qwen3.6-35b-a3b",
+      "usd_per_mtok_prompt": 0.109,
+      "usd_per_mtok_completion": 0.8150000000000001,
+      "price_note": "NHR serves an FP8 quantisation"
+    },
+    "nemotron-3-ultra": {
+      "openrouter_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "usd_per_mtok_prompt": 0.5,
+      "usd_per_mtok_completion": 2.1500000000000004,
+      "price_note": ""
+    },
+    "kimi-k3.1-pro": {
+      "openrouter_id": "moonshotai/kimi-k3.1-pro",
+      "usd_per_mtok_prompt": 0.253,
+      "usd_per_mtok_completion": 8.8,
+      "price_note": ""
+    },
+    "mistral-large-4": {
+      "openrouter_id": "mistralai/mistral-large-4-0",
+      "usd_per_mtok_prompt": 0.7,
+      "usd_per_mtok_completion": 2.0999999999999996,
+      "price_note": "check that OpenRouter's mistral-large-4-0 is the same 1T-A52B checkpoint"
+    }
+  }
+}

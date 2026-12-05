@@ -1,0 +1,24 @@
+# Template for config/endpoints.toml (gitignored). Copy it and adjust the paths:
+#   cp config/endpoints.example.toml config/endpoints.toml
+#
+# No token is ever written into this repository. Each endpoint names a key file elsewhere on
+# this machine that holds an `[llm]` table with `api_key` (and optionally `base_url`). On
+# Andreas' machine the keys already exist in two places and are only read from there:
+#   - NHR@FAU gateway:  ~/.config/amlr/llm_api.toml       (shared with ActiveMatterLivingReview)
+#   - NVIDIA NIM:       ~/Documents/code/rita/config/nvidia_api.toml
+# An environment variable (`key_env`) overrides the key file, e.g. for CI.
+
+[endpoints.nhr]
+base_url = "https://hub.nhr.fau.de/api/llmgw/v1"
+key_file = "~/.config/amlr/llm_api.toml"
+key_env  = "LMC_NHR_API_KEY"
+
+[endpoints.nim]
+base_url = "https://integrate.api.nvidia.com/v1"
+key_file = "~/Documents/code/rita/config/nvidia_api.toml"
+key_env  = "LMC_NIM_API_KEY"
+
+# Contact address sent to Crossref, OpenAlex and Unpaywall (polite pool). No default.
+# Can also be set as $LMC_MAILTO (or $AMLR_MAILTO).
+# [metadata]
+# mailto = "you@your-institution.org"
