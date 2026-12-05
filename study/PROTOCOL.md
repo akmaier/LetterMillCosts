@@ -5,7 +5,7 @@ Draft v0.2, 2026-12-05. Status: the design is being fixed by a pilot on the auth
 (UKER) and to the FAU data protection officer, frozen (SHA-256 manifest) and registered on OSF. No author
 outside the study team is contacted before the ethics approval.
 
-Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer (FAU Erlangen-Nürnberg);
+Authors: Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer, Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara, Andreas Maier (FAU Erlangen-Nürnberg);
 participating authors of the target papers are invited as co-authors (§7).
 
 ## 1. Aims and hypotheses
