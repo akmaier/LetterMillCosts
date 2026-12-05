@@ -6,7 +6,7 @@ cost of verifying it. Our hypothesis is that generating a plausible objection to
 while verifying it against the paper, the data and the code version costs hours. This repository measures both
 sides of that asymmetry.
 
-Authors: Andreas Maier, Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer (FAU Erlangen-Nürnberg); further co-authors open.
+Authors (both papers; Andreas, 2026-12-05: group leaders involved): Sebastian Wind, Soroosh Tayebi Arasteh, Siming Bayer, Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara, Andreas Maier (FAU Erlangen-Nürnberg); participating authors of the study papers are invited as co-authors.
 
 ## Ground rules
 
