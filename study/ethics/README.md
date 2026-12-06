@@ -1,5 +1,15 @@
 # Ethics submission — Ethik-Kommission der FAU (Medizinische Fakultät, UKER)
 
+**Submitted 2026-12-06 via ethikPool: application no. 26-TEMP585629-S** (category "Sonstige Studien –
+Forschungsvorhaben ohne Beteiligung eines Arztes", S-prospektive Studie), status "eingereicht". The committee may
+assign a final number on registration; record it here and in the participant information and invitation
+(placeholders ⟨…⟩) once known.
+
+Uploaded: application form (signed), protocol v1.0 + signature page (signed), synopsis, financing (signed),
+consent clean + tracked changes (PDF; the portal accepts PDF only), CV of the study lead, instruments,
+recruitment material; study-centre suitability (signed) under "Dateien Studienzentrum"; study-centre list
+marked "nicht benötigt" (monocentric).
+
 Track: **Antrag auf Beratung nach Satzung – Nichtärztliche Forschung** (prospektiv, nicht-interventionell,
 Studienprotokoll Variante A). Submission through ethikPool by the applicant (Andreas Maier).
 Official forms (downloaded 2026-12-06 from ethikkommission.fau.de) are kept privately in

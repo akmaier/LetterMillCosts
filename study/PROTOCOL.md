@@ -5,6 +5,9 @@ Draft v0.3, 2026-12-06. Status: the design is being fixed by a pilot on the auth
 (UKER) and to the FAU data protection officer, frozen (SHA-256 manifest) and registered on OSF. No author
 outside the study team is contacted before the ethics approval.
 
+**Ethics:** submitted to the FAU ethics committee (UKER) via ethikPool on 2026-12-06, application no.
+26-TEMP585629-S (status: eingereicht). Documents in `study/ethics/`.
+
 Authors: Soroosh Tayebi Arasteh, Sebastian Wind, Siming Bayer, Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara, Patrick Krauss, Andreas Maier (FAU Erlangen-Nürnberg);
 participating authors of the target papers are invited as co-authors (§7).
 
