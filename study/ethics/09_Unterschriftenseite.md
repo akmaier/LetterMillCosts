@@ -12,7 +12,7 @@ der Deklaration von Helsinki und den Regeln guter wissenschaftlicher Praxis durc
 
 &nbsp;
 
-Erlangen, den ______________________
+Erlangen, den 06.12.2026
 
 &nbsp;
 
