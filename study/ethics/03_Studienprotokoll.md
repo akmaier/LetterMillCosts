@@ -13,8 +13,9 @@ Version 0.1 (Entwurf), 6. Dezember 2026.
 Studienleiter ist Prof. Dr.-Ing. habil. Andreas Maier, Lehrstuhl für Mustererkennung (LME), Department
 Informatik, Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU), Martensstraße 3, 91058 Erlangen.
 
-Beteiligte Wissenschaftlerinnen und Wissenschaftler sind Sebastian Wind, Dr. Soroosh Tayebi Arasteh und
-Dr. Siming Bayer (alle FAU). ⟨Patrick Krauss: Rolle bestätigen.⟩ Teilnehmende, die die Prüfung abschließen,
+Beteiligte Wissenschaftlerinnen und Wissenschaftler sind Soroosh Tayebi Arasteh, Sebastian Wind, Siming Bayer,
+Sheethal Bhat, Paula Andrea Pérez-Toro, Vincent Christlein, Tomás Arias-Vergara und Patrick Krauss (alle FAU;
+akademische Titel bei Einreichung ergänzen). Teilnehmende, die die Prüfung abschließen,
 werden zur Mitautorschaft an der Veröffentlichung eingeladen („Letter Mill Study Group“).
 
 Beteiligte Einrichtung ist die FAU. Die Sprachmodelle laufen auf dem KI-Gateway des Erlanger Nationalen
@@ -137,7 +138,7 @@ oder Gesundheitsdaten werden nicht erfasst.
 Je Teilnehmenden umfasst die Studie einen Zeitraum von etwa zwei Wochen zwischen Erhalt der Datei und
 Rücksendung, mit einem Aufwand von etwa ein bis drei Stunden. Eine Pilotstudie mit Arbeiten des
 Studienteams läuft seit Dezember 2026. Die Hauptstudie beginnt nach dem Votum der Ethik-Kommission; das
-voraussichtliche Studienende ist ⟨Datum, z. B. 30. September 2027⟩.
+voraussichtliche Studienende ist der 30. September 2027.
 
 ## 8. Nutzen-Risiko-Abwägung
 
@@ -187,7 +188,9 @@ Hauptstudie bei OSF registriert.
 ## 10. Datenmanagement und Datenschutz
 
 Rechtsgrundlage ist die informierte Einwilligung der Teilnehmenden (Art. 6 Abs. 1 lit. a DSGVO).
-Verantwortlich ist die FAU, vertreten durch den Studienleiter. Sensible Daten im Sinne von Art. 9 DSGVO
+Verantwortlich ist die FAU (Freyeslebenstraße 1, 91058 Erlangen), für die Studie vertreten durch den
+Studienleiter. Datenschutzbeauftragter der FAU ist Klaus Hoogestraat (c/o ITM Gesellschaft für IT-Management
+mbH, Bürgerstraße 81, 01127 Dresden; datenschutzbeauftragter@fau.de). Sensible Daten im Sinne von Art. 9 DSGVO
 werden nicht erhoben.
 
 Personenbezogene Daten (Namen, E-Mail-Adressen, Einwilligungen, Korrespondenz), die Kritiken und die
@@ -202,17 +205,18 @@ Kritiken nur mit ausdrücklicher Zustimmung.
 
 Die Sprachmodelle erhalten ausschließlich die öffentliche Arbeit, ihren öffentlichen Code und die
 erzeugten Kritiken, nie Namen, Kontaktdaten oder Angaben der Teilnehmenden. Sie laufen auf dem
-NHR@FAU-Gateway (FAU) und über die NVIDIA-API (USA); ⟨falls in der Hauptstudie Prüfer über ChatGPT oder
-Claude eingesetzt werden, hier nennen⟩. Eine Übermittlung personenbezogener Daten in Drittstaaten findet
+NHR@FAU-Gateway (FAU) und über die NVIDIA-API (USA); als automatische Prüfer werden zusätzlich Claude (Anthropic,
+USA) und ChatGPT (OpenAI, USA) eingesetzt. Eine Übermittlung personenbezogener Daten in Drittstaaten findet
 nicht statt. Die Ergebnisdateien gelangen per E-Mail über das FAU-Mailsystem zum Studienleiter.
 
 Bild- oder Tonaufnahmen werden nicht gemacht.
 
-Bei Widerruf werden die zur Arbeit erzeugten Kritiken und die Ergebnisse der Person gelöscht ⟨alternativ:
-bis zum Widerruf erhobene Daten werden nur noch anonymisiert und aggregiert verwendet; Regelung mit der
-Kommission abstimmen⟩. Nach Abschluss der Auswertung werden Kontaktdaten gelöscht; die pseudonymisierten
-Forschungsdaten werden nach den Regeln guter wissenschaftlicher Praxis zehn Jahre aufbewahrt und dann
-gelöscht oder anonymisiert.
+Nach einem Widerruf werden keine weiteren Kritiken erzeugt, und die Person wird nicht mehr kontaktiert. Die bis
+zum Widerruf erhobenen Daten werden anonymisiert und nur in anonymisierter Form als Forschungsdaten verwendet und
+veröffentlicht; darauf weist die Teilnehmerinformation hin. Die Kritiken zur Arbeit der Person werden nicht
+veröffentlicht. Nach Abschluss der Auswertung werden die Kontaktdaten und die Zuordnung von Codes zu Personen
+gelöscht; die anonymisierten Forschungsdaten werden als offene Forschungsdaten veröffentlicht und nach den Regeln
+guter wissenschaftlicher Praxis mindestens zehn Jahre aufbewahrt.
 
 ## 11. Telemedizinische Verfahren
 

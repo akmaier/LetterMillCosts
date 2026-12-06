@@ -47,7 +47,7 @@ C1 (in jedem Fall):
 - ☒ Studienprotokoll (Variante A), mit separater unterschriebener Unterschriftenseite — `03_Studienprotokoll.md`
 - ☐ Liste der Studienzentren — entfällt (monozentrisch)
 - ☒ Erklärung zur Eignung des Studienzentrums und Zustimmung der Institutsleitung (AKEK Formular 8) — LME;
-  Institutsleitung ist der Antragsteller selbst; ggf. Gegenzeichnung durch die Departmentleitung klären
+  unterschreibt der Antragsteller als Institutsleitung
 - ☒ Angaben zur Finanzierung und Kostenübernahmeerklärung (AKEK Formular 9) — keine Drittmittel; Kosten
   (Gebühr der Ethik-Kommission) trägt der Lehrstuhl
 
@@ -68,12 +68,10 @@ Alle mit * gekennzeichneten Dokumente erhalten Versionsnummer und Datum.
 
 ## Offene Punkte für die Einreichung
 
-- Gebühr für „Sonstige Studien“ (seit 15.07.2026 erhöht) auf der Gebührenseite prüfen; Kostenstelle des LME.
 - Einreichung über ethikPool durch den Antragsteller (Login).
 - Teilnehmerinformation und Einwilligung mit eTIC/eTIC+ erstellen (Vorlage „nicht-medizinische
   Forschungsvorhaben“ bzw. „Fragebogen-/Interviewstudien“); einreichen als „IC tracked changes“ (Word,
   Überarbeitungsmodus, eigene Passagen gelb) und „IC clean“ (mit Formatierung und Briefkopf).
   Inhalt aus `04_Teilnehmerinformation_Einwilligung.md` übernehmen.
-- Gebühr: Tabelle auf der Seite „Sonstige Studien → Gebühren“ (Anträge ab 15.07.2026, „Sonstige
-  Forschungsvorhaben gem. § 2 Abs. 1 der Satzung“).
+- Gebühr trägt der Lehrstuhl (keine Reduktion beantragt).
 - Formular „Erklärung zur Eignung des Studienzentrums“ (AKEK 8) noch herunterladen.

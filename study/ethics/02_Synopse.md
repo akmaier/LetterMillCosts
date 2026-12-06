@@ -15,5 +15,5 @@
 | **Endpunkte** | Primär: Verhältnis medianer Prüfzeit (inkl. anteiliger Vorbereitung) zu medianer Erzeugungszeit je Kritik, und entsprechendes Kostenverhältnis. Sekundär: Verteilung der Urteile; Anteil erfundener Belege und Wiederholungen; Trennschärfe des ersten Eindrucks (AUC); Prüfzeit je Urteil; Übereinstimmung automatischer Prüfer mit den Autorinnen und Autoren (Kappa). |
 | **Fallzahlkalkulation** | Eingeladene Personen: n = 300–400 (erwartete Teilnahme 10–20 %). |
 | **Stichprobengröße** | Teilnehmende: n = 50–60; geprüfte Kritiken: n ≈ 500 (effektiv ≈ 260 bei Designeffekt 1,9); 95-%-KI für einen Anteil um 50 % etwa ±6 Prozentpunkte. |
-| **Studiendauer** | Pilotstudie seit Dezember 2026; Hauptstudie nach Votum bis ⟨30.09.2027⟩; je Teilnehmenden etwa zwei Wochen mit ein bis drei Stunden Aufwand. |
+| **Studiendauer** | Pilotstudie seit Dezember 2026; Hauptstudie nach Votum bis 30.09.2027; je Teilnehmenden etwa zwei Wochen mit ein bis drei Stunden Aufwand. |
 | **Anzahl der beteiligten Zentren** | 1 (FAU) |

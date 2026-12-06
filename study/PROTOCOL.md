@@ -189,5 +189,4 @@ used; disclosure of AI-assisted drafting. Wording in `paper/ACKNOWLEDGEMENTS.md`
 
 - Number of objections per author and the time cap: fixed after the pilot with all co-authors.
 - Judge panel composition: fixed after calibration against all pilot authors.
-- Handling of data after withdrawal: decided with the UKER ethics committee.
 - Siming Bayer's earlier proposals to be integrated.

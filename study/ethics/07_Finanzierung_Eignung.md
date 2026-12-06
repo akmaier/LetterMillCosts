@@ -11,15 +11,11 @@ Entwurf v0.1, 2026-12-06. Ausfüllhilfe; die Formulare selbst liegen privat in
    Zugang zu Modellen über NVIDIA. Keine Industrie-, Stiftungs- oder Drittmittelförderung.
 4. Sponsor/Förderer: keiner
 5. Höhe der Förderung: entfällt
-6. Gebührenreduktion/-befreiung: ⟨☐ ja ☐ nein⟩ — Vorschlag: „ja“ mit Begründung „nicht geförderte,
-   nicht-kommerzielle Grundlagenforschung aus Haushaltsmitteln“, sofern die Gebührenordnung das vorsieht
-   (Gebührenseite prüfen)
+6. Gebührenreduktion/-befreiung: ☒ nein
 7. Rechnungsempfänger: Lehrstuhl für Mustererkennung, FAU, ⟨Kostenstelle/Adresse⟩
 8. Kostenübernahmeerklärung: Unterschrift des Antragstellers
 
 ## Erklärung zur Eignung des Studienzentrums
 
 Studienzentrum: Lehrstuhl für Mustererkennung, FAU. Die Studie erfordert keine besondere Ausstattung außer
-einem Arbeitsrechner; die Erhebung erfolgt online. Die Institutsleitung ist der Antragsteller selbst; ob eine
-Gegenzeichnung durch die Departmentleitung Informatik nötig ist, bei der Geschäftsstelle der Ethik-Kommission
-klären.
+einem Arbeitsrechner; die Erhebung erfolgt online. Die Institutsleitung ist der Antragsteller selbst und unterschreibt die Erklärung.

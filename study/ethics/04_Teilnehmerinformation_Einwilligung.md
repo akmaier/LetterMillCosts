@@ -43,9 +43,7 @@ otherwise.
 ### Voluntary participation and withdrawal
 
 Participation is voluntary. You can withdraw at any time without giving reasons and without any disadvantage,
-also after you have seen the comments. If you withdraw, we delete the comments generated for your paper and
-your results ⟨wording on data collected before withdrawal to be settled with the ethics committee: deletion, or
-use in anonymised aggregate form⟩.
+also after you have seen the comments. If you withdraw, we generate no further comments and do not contact you again. The data collected up to your withdrawal are anonymised and used and published only in anonymised form as research data; nothing in them can be traced back to you or your paper. The comments on your paper are not published.
 
 ### Risks and benefits
 
@@ -59,22 +57,25 @@ AI-generated critique of your paper looks like, and you may find points worth cl
 
 - **Controller:** Friedrich-Alexander-Universität Erlangen-Nürnberg, represented by its President; responsible
   for the study: Prof. Dr. Andreas Maier (address above).
-- **Data protection officer of FAU:** ⟨contact from the FAU data protection pages⟩.
+- **Data protection officer of FAU:** Klaus Hoogestraat, Datenschutzbeauftragter FAU, c/o ITM Gesellschaft für IT-Management mbH, Bürgerstraße 81, 01127 Dresden, Germany; phone +49 9131 85-25860; datenschutzbeauftragter@fau.de.
 - **Data we process:** your name, e-mail address and the bibliographic data of your paper (from public sources);
   the AI-generated comments; your ratings, verdicts, justifications and times; your answers on AI tool use and
   preparation time; your feedback on the procedure.
 - **Purpose and legal basis:** scientific research on the cost of AI-generated critique; your consent
   (Art. 6(1)(a) GDPR).
 - **Storage:** on one computer of the study team at FAU, outside any public repository and outside cloud
-  services. The AI models that write and check the comments run on the NHR@FAU computing centre and on
-  NVIDIA's API service; they receive your paper and its public code, never your name or your answers.
-  ⟨If judges in ChatGPT or Claude are used for the main study, name them here.⟩
-- **Pseudonymisation:** published results contain only aggregated or pseudonymised data. The key linking codes
-  to papers is kept separately and deleted ⟨…⟩ years after publication.
-- **Retention:** ⟨10⟩ years after publication, following the rules of good scientific practice; then deleted.
+  services.
+- **AI services:** the AI models that write and check the comments receive only your published paper, its public
+  code and the comments, never your name, contact data or answers. They run on the NHR@FAU computing centre
+  (Germany) and on the services of NVIDIA, Anthropic (Claude) and OpenAI (ChatGPT) (USA). No personal data of
+  participants are transferred to countries outside the EU.
+- **Anonymisation and publication:** the study data are published as open research data in anonymised form
+  only. The key linking codes to papers and persons is kept separately and deleted once the analysis is finished.
+- **Retention:** contact data are deleted after the analysis; the anonymised research data are kept for at least
+  10 years, following the rules of good scientific practice.
 - **Your rights:** access, rectification, erasure, restriction of processing, data portability, and withdrawal of
   consent with effect for the future (Art. 15–21 GDPR); complaint to the Bavarian State Commissioner for Data
-  Protection (BayLfD), Wagmüllerstr. 18, 80538 München.
+  Protection (BayLfD), Postfach 22 12 19, 80502 München, poststelle@datenschutz-bayern.de.
 
 ---
 
@@ -119,18 +120,35 @@ weitergegeben und nur mit Ihrer ausdrücklichen Zustimmung veröffentlicht. In V
 Arbeiten nur unter Pseudonym.
 
 **Freiwilligkeit.** Die Teilnahme ist freiwillig und kann jederzeit ohne Angabe von Gründen und ohne Nachteile
-beendet werden, auch nach Ansicht der Kommentare.
+beendet werden, auch nach Ansicht der Kommentare. Nach einem Widerruf werden keine weiteren Kommentare erzeugt;
+die bis dahin erhobenen Daten werden anonymisiert und nur in anonymisierter Form als Forschungsdaten verwendet und
+veröffentlicht.
 
 **Risiken und Nutzen.** Keine körperlichen Risiken; das Lesen kritischer Kommentare zur eigenen Arbeit kann
 unangenehm sein. Hauptbelastung ist der Zeitaufwand. Keine Vergütung; wer die Prüfung abschließt, wird als
 Mitglied der „Letter Mill Study Group“ zur Mitautorschaft eingeladen.
 
 **Datenschutz.** Verantwortlich ist die FAU; Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
-DSGVO). Verarbeitet werden Name, E-Mail-Adresse, bibliographische Angaben Ihrer Arbeit, die Kommentare sowie
+DSGVO). Datenschutzbeauftragter der FAU: Klaus Hoogestraat, c/o ITM Gesellschaft für IT-Management mbH,
+Bürgerstraße 81, 01127 Dresden, Tel. +49 9131 85-25860, datenschutzbeauftragter@fau.de. Verarbeitet werden Name, E-Mail-Adresse, bibliographische Angaben Ihrer Arbeit, die Kommentare sowie
 Ihre Bewertungen, Begründungen, Zeiten und Angaben zur Nutzung von KI-Werkzeugen. Speicherung auf einem Rechner
-des Studienteams an der FAU, nicht in öffentlichen Repositorien oder Cloud-Diensten. Die KI-Modelle (NHR@FAU,
-NVIDIA-API) erhalten nur Ihre Arbeit und deren öffentlichen Code, nie Ihren Namen oder Ihre Antworten.
-Veröffentlichung nur aggregiert oder pseudonymisiert. Rechte nach Art. 15–21 DSGVO; Beschwerderecht beim
-Bayerischen Landesbeauftragten für den Datenschutz.
+des Studienteams an der FAU, nicht in öffentlichen Repositorien oder Cloud-Diensten. Die KI-Modelle (NHR@FAU;
+NVIDIA, Anthropic und OpenAI in den USA) erhalten nur Ihre veröffentlichte Arbeit, deren öffentlichen Code und
+die Kommentare, nie Ihren Namen oder Ihre Antworten; personenbezogene Daten der Teilnehmenden werden nicht in
+Drittstaaten übermittelt.
+Die Forschungsdaten werden nur anonymisiert veröffentlicht. Rechte nach Art. 15–21 DSGVO; Beschwerderecht beim
+Bayerischen Landesbeauftragten für den Datenschutz (Postfach 22 12 19, 80502 München).
 
-**Einwilligung:** wie in der englischen Fassung.
+## Einwilligungserklärung
+
+Studie: Die Kosten KI-generierter Kritik an publizierter Forschung (LetterMillCosts)
+
+Ich habe die Teilnehmerinformation gelesen. Ich willige ein,
+
+- ☐ an der Studie teilzunehmen und dass KI-Modelle zu diesem Zweck kritische Kommentare zu meiner Arbeit „⟨Titel⟩“ erzeugen;
+- ☐ dass meine Daten wie in der Teilnehmerinformation beschrieben verarbeitet werden;
+- ☐ freiwillig: dass die Kommentare zu meiner Arbeit zusammen mit meinen Urteilen veröffentlicht werden dürfen (andernfalls werden sie nicht veröffentlicht).
+
+Mir ist bekannt, dass die Teilnahme freiwillig ist und dass ich meine Einwilligung jederzeit ohne Angabe von Gründen widerrufen kann.
+
+Name: ……………………  Datum: ……………  Einwilligung erteilt durch: ☐ Unterschrift ☐ Antwort-E-Mail mit „Ich willige ein“
