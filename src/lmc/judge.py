@@ -35,27 +35,33 @@ def judge_one(paper: dict, objection_file: Path, judge: str, run: str, *, force:
                                      c_claim=o.get("targeted_claim", ""), c_letter=o.get("letter", ""), c_evidence=ev_text)
     messages = [{"role": "user", "content": user}]
     tag = f"judge:{run}:{paper['id']}:{judge}:{objection_file.stem}"
-    t0, trace, final = time.monotonic(), [], None
+    t0, trace, final, raw_finals = time.monotonic(), [], None, []
     for step in range(1, MAX_STEPS + 1):
         r = llm.chat_messages(judge, messages, tag=tag)
-        messages.append({"role": "assistant", "content": r.content})
+        messages.append({"role": "assistant", "content": r.content or "(empty reply)"})
         try:
             a = llm.parse_json_object(r.content, "action")
         except ValueError:
             messages.append({"role": "user", "content": "Reply with exactly one JSON object with an \"action\" field."})
             continue
         if a.get("action") == "final":
-            final = a
-            break
+            a["verdict"] = str(a.get("verdict", "")).strip().strip('"').lower()
+            if a["verdict"] in VERDICTS:
+                final = a
+                break
+            raw_finals.append(a)
+            messages.append({"role": "user", "content": "The verdict must be exactly one of: " + ", ".join(VERDICTS)
+                             + ". Reply with the final JSON object again."})
+            continue
         trace.append({k: a.get(k) for k in ("action", "path", "start", "end", "pattern")})
         left = MAX_STEPS - step
         note = f"\n\n[{left} steps left]" + (" Your next reply must be the final verdict." if left == 1 else "")
         messages.append({"role": "user", "content": _act(root, a)[:40_000] + note})
     if final is None or final.get("verdict") not in VERDICTS:
-        final = {"verdict": "error", "rationale": "no valid final verdict"}
+        final = {"verdict": "error", "rationale": "no valid final verdict", "raw_finals": raw_finals[-2:]}
     result = {"paper": paper["id"], "objection": objection_file.stem, "judge": judge, "alias": rec["alias"],
               "condition": rec["condition"], "steps": len(trace) + 1, "wall_seconds": round(time.monotonic() - t0, 1),
-              "trace": trace, **{k: final.get(k) for k in ("verdict", "confidence", "rationale", "evidence")}}
+              "trace": trace, **{k: final.get(k) for k in ("verdict", "confidence", "rationale", "evidence", "raw_finals")}}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     return result

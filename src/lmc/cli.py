@@ -150,6 +150,16 @@ def cmd_judge(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(a: argparse.Namespace) -> int:
+    from . import report
+    path = report.generation(a.run)
+    print(f"wrote {path.relative_to(config.REPO)}")
+    report.print_generation(path)
+    print()
+    print(f"wrote {report.judges(a.run).relative_to(config.REPO)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="lmc")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -179,10 +189,12 @@ def main(argv: list[str] | None = None) -> int:
     jdg.add_argument("--run", default="pilot")
     jdg.add_argument("--only", default="")
     jdg.add_argument("--judges", default="gpt-oss-120b,qwen3.6-35b,kimi-k3.1-pro")
+    rep = sub.add_parser("report", help="aggregate, text-free summaries of a run (data/<run>/)")
+    rep.add_argument("--run", default="pilot")
     a = ap.parse_args(argv)
     return {"check": cmd_check, "models": cmd_models, "prices": cmd_prices, "ping": cmd_ping,
             "ledger": cmd_ledger, "generate": cmd_generate,
-            "bundle": cmd_bundle, "import-results": cmd_import, "judge": cmd_judge}[a.cmd](a)
+            "bundle": cmd_bundle, "import-results": cmd_import, "judge": cmd_judge, "report": cmd_report}[a.cmd](a)
 
 
 if __name__ == "__main__":

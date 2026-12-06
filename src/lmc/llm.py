@@ -43,7 +43,7 @@ def chat(alias: str, system: str, user: str, **kw: Any) -> Response:
 
 
 def chat_messages(alias: str, messages: list[dict[str, str]], *, tag: str = "", temperature: float = 0.0,
-                  max_tokens: int = 16384, retries: int = 8, client: Client | None = None,
+                  max_tokens: int = 32768, retries: int = 8, client: Client | None = None,
                   ledger: Path | None = None, extra: dict[str, Any] | None = None) -> Response:
     """A chat call with a full message list (multi-turn agents); logged like `chat`."""
 

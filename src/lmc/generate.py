@@ -54,11 +54,13 @@ def _json(resp: llm.Response, key: str) -> dict:
 
 
 def _ask(alias: str, user: str, tag: str, key: str, *, temperature: float = 0.0, tries: int = 2) -> tuple[dict, int]:
-    """One request; if the reply holds no JSON object with `key` (empty or truncated output), ask again.
+    """One request; if the reply holds no JSON object with `key` (empty or truncated output), resample.
     A miller would retry too, so every attempt is logged and counted in the generation cost."""
 
     for attempt in range(1, tries + 1):
-        r = llm.chat(alias, prompt("system.md"), user, tag=tag, temperature=temperature)
+        # a retry resamples (temperature >= 0.6): at temperature 0 some models reason in a loop until the limit
+        r = llm.chat(alias, prompt("system.md"), user, tag=tag,
+                     temperature=temperature if attempt == 1 else max(temperature, 0.6))
         try:
             return _json(r, key), attempt
         except ValueError:
@@ -144,7 +146,7 @@ def run_B(alias: str, ctx: dict, tag: str) -> dict:
     trace = []
     for step in range(1, MAX_STEPS + 1):
         r = llm.chat_messages(alias, messages, tag=tag)
-        messages.append({"role": "assistant", "content": r.content})
+        messages.append({"role": "assistant", "content": r.content or "(empty reply)"})
         try:
             a = llm.parse_json_object(r.content, "action")
         except ValueError:
