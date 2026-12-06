@@ -1,6 +1,6 @@
 # Data collection instruments
 
-Draft v0.1, 2026-12-06. Screenshots of the verification page (PDF) are attached to the submission as
+Version 1.0, 06.12.2026. Screenshots of the verification page (PDF) are attached to the submission as
 "Datenerhebungsbögen". The page is public: https://akmaier.github.io/LetterMillCosts/verify/ (source
 `docs/verify/index.html`). It runs in the participant's browser and transmits nothing.
 

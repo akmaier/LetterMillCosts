@@ -14,7 +14,7 @@ const {
 
 const SRC = path.join(__dirname, "04_Teilnehmerinformation_Einwilligung.md");
 const OUT = process.argv[2] || ".";
-const VERSION = "Version 0.1 vom 06.12.2026";
+const VERSION = "Version 1.0 vom 06.12.2026";
 const AUTHOR = "Andreas Maier";
 const DATE = "2026-12-06T00:00:00Z";
 

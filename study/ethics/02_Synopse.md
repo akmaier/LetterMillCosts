@@ -2,7 +2,7 @@
 
 | Feld | Angabe |
 |---|---|
-| **Version & Datum** | Version 0.1 (Entwurf), 6. Dezember 2026 |
+| **Version & Datum** | Version 1.0, 6. Dezember 2026 |
 | **Antragsteller** | Prof. Dr.-Ing. habil. Andreas Maier, Lehrstuhl für Mustererkennung, FAU Erlangen-Nürnberg, Martensstraße 3, 91058 Erlangen; ⟨Telefon, E-Mail⟩ |
 | **Gesamtstudienleitung** | wie Antragsteller |
 | **Titel der Studie** | Die Kosten KI-generierter Kritik an publizierter Forschung: Eine Studie zur Asymmetrie zwischen Erzeugung und Prüfung („LetterMillCosts“) |

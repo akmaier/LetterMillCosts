@@ -1,6 +1,6 @@
 # Recruitment material — invitation and reminder
 
-Draft v0.1, 2026-12-06. Sent by Andreas Maier from his FAU address to the corresponding author of each sampled
+Version 1.0, 06.12.2026. Sent by Andreas Maier from his FAU address to the corresponding author of each sampled
 paper, only after ethics approval. One invitation and at most one reminder. The invitation contains no
 critique; critiques are generated only after consent.
 

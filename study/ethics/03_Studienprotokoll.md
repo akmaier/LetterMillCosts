@@ -6,7 +6,7 @@ Die Kosten KI-generierter Kritik an publizierter Forschung: Eine Studie zur Asym
 Prüfung („LetterMillCosts“). Englischer Titel: The cost of AI-generated critique of published research: a
 study of the asymmetry between generation and verification.
 
-Version 0.1 (Entwurf), 6. Dezember 2026.
+Version 1.0, 6. Dezember 2026.
 
 ## 2. Verantwortlichkeiten
 
