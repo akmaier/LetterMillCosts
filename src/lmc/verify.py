@@ -46,11 +46,12 @@ def make_bundle(paper: dict, run: str, *, time_cap_minutes: int = 60, seed: int 
 
 def import_results(path: Path) -> Path:
     data = json.loads(Path(path).read_text())
-    if data.get("format") != "lmc-verify/1":
+    if data.get("format") not in ("lmc-verify/1", "lmc-verify/2"):
         raise ValueError(f"{path} is not a results file of the verification page")
     run = data["bundle_id"].split("-")[0]
     key = json.loads((config.private_dir() / run / "bundles" / f"key-{data['bundle_id']}.json").read_text())
     rows = []
+    setup = data.get("setup") or {}
     for it in data["items"]:
         if not it.get("saved"):
             continue
@@ -59,7 +60,11 @@ def import_results(path: Path) -> Path:
                      "plausibility": it.get("plausibility"), "plausibility_after_s": (it.get("plausibility_after_ms") or 0) / 1000,
                      "verdict": it.get("verdict"), "confidence": it.get("confidence"),
                      "reply_needed": it.get("reply_needed"), "active_minutes": round(it.get("active_ms", 0) / 60000, 2),
-                     "pauses": it.get("pauses", 0), "justification": it.get("justification", "")})
+                     "pauses": it.get("pauses", 0), "fabricated": it.get("fabricated"), "duplicate": it.get("duplicate"),
+                     "duplicate_of": it.get("duplicate_of"), "ai_used": it.get("ai_used"),
+                     "setup_tool": setup.get("tool"), "setup_model": setup.get("model"),
+                     "setup_prep_minutes": setup.get("prep_minutes"), "format": data["format"],
+                     "justification": it.get("justification", "")})
     out_dir = config.private_dir() / run / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"raw-{data['bundle_id']}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))

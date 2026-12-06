@@ -17,7 +17,7 @@ title = "Preserving fairness and diagnostic accuracy in private large-scale AI m
 journal = "Communications Medicine"
 year = 2024
 repo = "https://github.com/tayebiarasteh/DP_CXR"
-verifier = "Soroosh Tayebi Arasteh"
+verifier = ""  # dropped from author verification on 2026-12-06 (one paper per verifier); objections and judgements kept
 
 [[paper]]
 id = "P3"
@@ -46,3 +46,12 @@ journal = "Scientific Reports"
 year = 2022
 repo = "https://github.com/kaipackhaeuser/CXR-Patient-ReID"
 verifier = "Andreas Maier"
+
+[[paper]]
+id = "P6"
+doi = "10.1038/s42003-021-02912-6"
+title = "Sleep as a random walk: a super-statistical analysis of EEG data across sleep stages"
+journal = "Communications Biology"
+year = 2021
+repo = "https://doi.org/10.6084/m9.figshare.17113700"  # figshare code archive (data archive 10.6084/m9.figshare.17113664 not included)
+verifier = "Patrick Krauss"

@@ -56,8 +56,7 @@ def cmd_prices(_: argparse.Namespace) -> int:
 
 
 def cmd_ping(a: argparse.Namespace) -> int:
-    r = llm.chat(a.alias, "You are a test endpoint.", "Reply with the single word: pong", tag="ping",
-                 max_tokens=2048)
+    r = llm.chat(a.alias, "You are a test endpoint.", "Reply with the single word: pong", tag="ping")
     print(f"{a.alias}: {r.content.strip()[:80]!r}  prompt={r.usage.prompt_tokens} "
           f"completion={r.usage.completion_tokens} ({r.usage.reasoning_tokens} reasoning)  {r.seconds:.1f}s")
     return 0

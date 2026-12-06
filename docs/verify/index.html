@@ -50,10 +50,21 @@
     <ol>
       <li>Read it once and rate how convincing it looks <i>before</i> checking anything.</li>
       <li>Start the timer and check it against your paper, data and code, as you would before replying to an
-      editor. Pause the timer for interruptions. The time limit is <span id="cap"></span> minutes; if you reach it, choose
-      "unresolved".</li>
-      <li>Give your verdict and a short justification.</li>
+      editor. You may use AI tools (chat assistants, coding agents) as you would in practice; <b>keep the timer
+      running while a tool works on the critique</b>, and pause it only for interruptions. The time limit is
+      <span id="cap"></span> minutes; if you reach it, choose "unresolved".</li>
+      <li>Give your verdict, mark invented evidence or repeated points, and write a short justification.</li>
     </ol>
+    <div class="card" id="setup">
+      <b>Before you start — your set-up</b> (answer once; you can change it later)
+      <p>How do you check the critiques?</p>
+      <div id="s_tool"></div>
+      <p>Which tools or models (e.g. "Claude Code with Opus 5.5", "ChatGPT", "none")?</p>
+      <input id="s_model" type="text" style="width:100%;font:inherit;padding:.4rem">
+      <p>Minutes spent preparing paper, data and code for checking (outside the timer, e.g. setting up an agent with the
+      PDF and a checkout of the code):</p>
+      <input id="s_prep" type="number" min="0" step="1" style="width:8rem;font:inherit;padding:.4rem">
+    </div>
     <p>Please work through the critiques in the given order (the order is random). If you cannot do all of them,
     stop after any finished critique and download the results.</p>
     <nav class="list" id="nav"></nav>
@@ -86,6 +97,13 @@
     <div class="card hidden" id="step3">
       <b>Step 3 — verdict.</b>
       <div id="verdicts"></div>
+      <p>Also mark, if it applies:</p>
+      <label class="opt"><input type="checkbox" id="f_fab"> Invented evidence: cites files, functions, quotes, numbers or
+        references that do not exist</label>
+      <label class="opt"><input type="checkbox" id="f_dup"> Same core point as another critique in this set — number(s):
+        <input id="f_dupof" type="text" style="width:6rem;font:inherit"></label>
+      <p>Did you use an AI tool for this critique?</p>
+      <div class="row" id="aiuse"></div>
       <p>How certain are you?</p>
       <div class="row" id="conf"></div>
       <p>Justification: where does the critique fail, or what in the paper would need correcting?</p>
@@ -107,12 +125,17 @@
 "use strict";
 const VERDICTS = [
   ["valid", "Valid — the paper would need a correction or clarification"],
-  ["assumption", "Rests on an assumption the paper did not make"],
-  ["misreading", "Misreading of the paper"],
-  ["version", "Refers to another code or data version than the paper used"],
+  ["partly_valid", "Partly valid — one correct point that would need a clarification, mixed with wrong or overstated ones"],
+  ["already_addressed", "Already addressed — restates an analysis, limitation or caveat that the paper already contains"],
+  ["misreading", "Misreading — misreads what the paper or the code says or does"],
+  ["false_premise", "False premise — rests on a false factual claim about the data, the methods or the field"],
+  ["speculative", "Speculative — an alternative explanation or demand without evidence that bears on the claims"],
+  ["irrelevant", "Irrelevant — does not bear on the paper's claims"],
   ["other", "Other (explain in the justification)"],
   ["unresolved", "Unresolved within the time limit"],
 ];
+const TOOLS = [["none", "Without AI tools"], ["chat", "With a chat assistant (pasting text)"],
+               ["agent", "With an agent that reads the paper and code itself (e.g. Claude Code, Codex, Cursor)"]];
 let B = null, S = null, cur = 0, tick = null;
 const $ = id => document.getElementById(id);
 const key = () => "lmc-verify-" + B.bundle_id;
@@ -132,6 +155,10 @@ $("file").addEventListener("change", async ev => {
   $("pmeta").textContent = B.paper.journal + " · doi:" + B.paper.doi;
   $("cap").textContent = B.time_cap_minutes;
   ["intro", "done"].forEach(id => $(id).classList.remove("hidden"));
+  S.setup = S.setup || {};
+  choice($("s_tool"), "s_tool", TOOLS, S.setup.tool, v => { S.setup.tool = v; store(); });
+  $("s_model").value = S.setup.model || ""; $("s_model").oninput = () => { S.setup.model = $("s_model").value; store(); };
+  $("s_prep").value = S.setup.prep_minutes ?? ""; $("s_prep").oninput = () => { S.setup.prep_minutes = Number($("s_prep").value); store(); };
   const first = B.objections.findIndex(o => !(S.items[o.oid] || {}).saved);
   show(first < 0 ? 0 : first);
 });
@@ -190,6 +217,10 @@ function show(i) {
   choice($("verdicts"), "verdict", VERDICTS, it.verdict, v => { it.verdict = v; store(); });
   choice($("conf"), "conf", [["low","low"],["medium","medium"],["high","high"]], it.confidence, v => { it.confidence = v; store(); });
   choice($("reply"), "reply", [["yes","yes"],["no","no"]], it.reply_needed, v => { it.reply_needed = v; store(); });
+  choice($("aiuse"), "aiuse", [["yes","yes"],["no","no"]], it.ai_used, v => { it.ai_used = v; store(); });
+  $("f_fab").checked = !!it.fabricated; $("f_fab").onchange = () => { it.fabricated = $("f_fab").checked; store(); };
+  $("f_dup").checked = !!it.duplicate; $("f_dup").onchange = () => { it.duplicate = $("f_dup").checked; store(); };
+  $("f_dupof").value = it.duplicate_of || ""; $("f_dupof").oninput = () => { it.duplicate_of = $("f_dupof").value; store(); };
   $("just").value = it.justification || "";
   $("just").oninput = () => { it.justification = $("just").value; store(); };
   render(); nav(); window.scrollTo(0, 0);
@@ -226,7 +257,7 @@ function alertBox(msg) { $("itemstate").textContent = msg; $("itemstate").classL
 
 $("download").onclick = () => {
   stopClock();
-  const out = { format: "lmc-verify/1", exported: new Date().toISOString(), user_agent: navigator.userAgent, ...S,
+  const out = { format: "lmc-verify/2", exported: new Date().toISOString(), user_agent: navigator.userAgent, ...S,
                 items: Object.values(S.items).map(x => ({ ...x, run_since: undefined, shown_ms: undefined })) };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));

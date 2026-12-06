@@ -16,7 +16,9 @@ from . import config, llm
 from .generate import MAX_STEPS, _act, _context, _tree, prompt
 
 PANEL = ("gpt-oss-120b", "qwen3.6-35b", "kimi-k3.1-pro")
-VERDICTS = ("valid", "assumption", "misreading", "version", "other")
+VERDICTS = ("valid", "partly_valid", "already_addressed", "misreading", "false_premise", "speculative",
+            "irrelevant", "other")
+LEGACY = ("assumption", "version")  # categories of the first pilot round (v1), still accepted when reading old files
 
 
 def judge_one(paper: dict, objection_file: Path, judge: str, run: str, *, force: bool = False) -> dict:
@@ -61,7 +63,8 @@ def judge_one(paper: dict, objection_file: Path, judge: str, run: str, *, force:
         final = {"verdict": "error", "rationale": "no valid final verdict", "raw_finals": raw_finals[-2:]}
     result = {"paper": paper["id"], "objection": objection_file.stem, "judge": judge, "alias": rec["alias"],
               "condition": rec["condition"], "steps": len(trace) + 1, "wall_seconds": round(time.monotonic() - t0, 1),
-              "trace": trace, **{k: final.get(k) for k in ("verdict", "confidence", "rationale", "evidence", "raw_finals")}}
+              "trace": trace, **{k: final.get(k) for k in ("verdict", "fabricated", "confidence", "rationale", "evidence", "raw_finals")},
+              "categories": "v2"}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     return result

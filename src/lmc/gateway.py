@@ -69,10 +69,12 @@ class Client:
         self.timeout_seconds = timeout_seconds
         self.transport = transport
 
-    def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.0, max_tokens: int = 8192,
+    def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.0, max_tokens: int | None = None,
              extra: dict[str, Any] | None = None) -> Response:
-        payload = {"model": self.model, "messages": messages, "temperature": temperature,
-                   "max_tokens": max_tokens, **(extra or {})}
+        """No output cap unless one is passed explicitly: the endpoint's model maximum applies."""
+        payload = {"model": self.model, "messages": messages, "temperature": temperature, **(extra or {})}
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
         body = json.dumps(payload).encode("utf-8")
         headers = {"Authorization": f"Bearer {self._api_key}", "Content-Type": "application/json",
                    "Accept": "application/json"}

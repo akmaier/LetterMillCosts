@@ -1,6 +1,6 @@
 # Study protocol — the cost asymmetry of letter mills
 
-Draft v0.2, 2026-12-05. Status: the design is being fixed by a pilot on the authors' own papers
+Draft v0.3, 2026-12-06. Status: the design is being fixed by a pilot on the authors' own papers
 (`study/pilot/`). It is then submitted to the ethics committee of FAU at the University Hospital Erlangen
 (UKER) and to the FAU data protection officer, frozen (SHA-256 manifest) and registered on OSF. No author
 outside the study team is contacted before the ethics approval.
@@ -69,33 +69,60 @@ then frozen.
 
 ## 4. Verification and verdicts
 
-**Authors.** Each participating paper's authors verify a balanced random subset of their 12 objections
-(4–6; the pilot fixes the number so that the expected effort stays near two to three hours). All
-objections are disclosed as AI-generated from the start, as journals require of millers in practice. For
-each objection the author first rates plausibility after reading it (1–5), then verifies it against
-paper, data and code with the interface's timer running, and gives a verdict:
+**Preparation.** Authors are asked to prepare before they start: the paper (PDF), the data they need and a
+checkout of the code at the version the paper used. The preparation time is recorded, because it is part of
+the cost a critique imposes.
 
-- *valid* (the paper would need a correction or clarification),
-- *rests on an assumption the paper did not make*,
-- *misreading of the paper*,
-- *refers to another code or data version*,
-- *other* (free text),
-- *unresolved* at the time cap of 60 minutes.
+**Authors.** Each participating paper's authors verify their objections (the pilot used all 12; the main study
+uses a balanced random subset whose size follows from the pilot times). All objections are disclosed as
+AI-generated from the start, as journals require of millers in practice. For each objection the author first
+rates plausibility after reading it (1–5), then checks it against paper, data and code with the interface's
+timer running, and gives one verdict:
+
+- *valid*: the paper would need a correction or clarification;
+- *partly valid*: one correct point that would need a clarification, mixed with wrong or overstated ones;
+- *already addressed*: restates an analysis, limitation or caveat that the paper already contains;
+- *misreading*: misreads what the paper or the code says or does;
+- *false premise*: rests on a false factual claim about the data, the methods or the field;
+- *speculative*: an alternative explanation or demand without evidence that bears on the claims;
+- *irrelevant*: does not bear on the paper's claims;
+- *other* (free text), or *unresolved* at the time cap of 60 minutes.
+
+Two marks are recorded in addition: *invented evidence* (the critique cites files, functions, quotes, numbers
+or references that do not exist) and *same core point as critique #k* (repetition within the set). The
+categories were revised after the first pilot paper (P5, 2026-12-06): of its 12 critiques the author judged
+one partly valid; the others were already addressed in the paper, misread paper or code, or rested on a
+false premise; two cited code that does not exist, and five repeated the same point (data leakage) in
+variants. The first-round categories (*assumption*, *version*) did not fit these cases.
+
+**AI tools and the two arms.** Authors may use AI tools as they would in practice and report it: the set-up
+(none, chat assistant, agent reading paper and code), the tools and models, and for each critique whether a
+tool was used. They keep the timer running while a tool works. The pilot author used an agent (Claude Code
+with Opus 5.5); we expect most authors to do so. The analysis therefore has an *agent arm* and a *non-agent
+arm*, formed by the authors' own choice, and reports them separately. If too few authors work without
+tools, a subset of authors is asked to verify a further, small set of objections without any AI tool, so
+that the unassisted cost can be estimated. Agent use shortens the time, but the critique still has to be
+read, the agent set up, its answer checked and the reply written; this is measured, not assumed.
 
 **Interface.** A page on the repository's public GitHub Pages site. It holds no study content: the author
-loads a bundle file received by e-mail, the page times each objection (active time only), and the author
-downloads the results file and returns it by e-mail. Bundles and results are stored only in the private
-store (§8).
+loads a bundle file received by e-mail, the page times each objection (active time only), records the
+set-up, verdicts and marks, and the author downloads the results file and returns it by e-mail. Bundles and
+results are stored only in the private store (§8).
 
-**LLM judges and calibration.** As in the ActiveMatterLivingReview and rita studies, a panel of three LLM
-judges from model families different from the generators (candidates: `gpt-oss-120b`, `qwen3.6-35b`,
-`kimi-k3.1-pro`) gives a verdict on every objection with the paper text (and code for condition B), using
-a frozen rubric with the categories above. Split votes go to a Claude Opus judge with written criteria.
-The panel is calibrated on the human-verified subset: agreement and Cohen's kappa with the authors'
-verdicts, and sensitivity for *valid*. Authors are not neutral judges of critique of their own work. Hence,
-where the author and the panel disagree, two study authors adjudicate blind to the source of each verdict;
-the disagreements are reported as a result. The judge panel's own cost is logged as an automated
-verification cost (secondary aim).
+**LLM judges and calibration.** LLM judges give a verdict on every objection, with read access to the paper
+text and the code, using a frozen rubric with the categories above. The pilot compared five judges on the
+same 60 objections: two open models on the NHR@FAU gateway (gpt-oss-120b, Qwen3.6-35B), Kimi K3.1 Pro (NVIDIA
+NIM), Claude Opus (agents in Claude Code) and GPT-6 Pro (ChatGPT). The two NHR models rated 78–89 % of the
+critiques valid and agreed with the other three only at chance level (Cohen's kappa 0.09–0.23); the other
+three agreed moderately with each other (kappa 0.43–0.55). On the author-verified paper, Claude Opus agreed
+with the author on valid versus not valid in 9 of 12 cases, GPT-6 Pro in 4 of 12, Qwen in 2 of 12. Hence,
+the panel for the main study consists of the strongest judges available (Claude Opus, GPT-6 Pro, Kimi K3.1
+Pro), and its composition is fixed after calibration against all pilot authors. Authors are not neutral
+judges of critique of their own work. Hence, where the author and the panel disagree, two study authors
+adjudicate blind to the source of each verdict; the disagreements are reported as a result. The judges'
+time and cost are logged as an automated verification cost (secondary aim). That weaker models accept
+most critiques is itself reported: it shows that a superficial check is persuaded as easily as a hurried
+reader (H3).
 
 ## 5. Observational part: does transparency surface mills? (H6)
 
@@ -160,6 +187,7 @@ used; disclosure of AI-assisted drafting. Wording in `paper/ACKNOWLEDGEMENTS.md`
 
 ## 11. Open points
 
-- Number of objections per author and the time cap: fixed after the pilot.
+- Number of objections per author and the time cap: fixed after the pilot with all co-authors.
+- Judge panel composition: fixed after calibration against all pilot authors.
 - Handling of data after withdrawal: decided with the UKER ethics committee.
 - Siming Bayer's earlier proposals to be integrated.
