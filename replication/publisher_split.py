@@ -4,6 +4,7 @@ in that year. For each year and journal group: all letters, and letters with at 
 import gzip, json, re, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from debut_analysis import letters
 D = Path(__file__).resolve().parent / "data"
 def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -23,15 +24,13 @@ def group(j):
     return "other"
 recs = []
 per = defaultdict(Counter)
-for f in sorted(D.glob("letters_*.jsonl.gz")):
-    for line in gzip.open(f, "rt"):
-        r = json.loads(line)
-        try: y = int(r["year"])
-        except (TypeError, ValueError): continue
-        if len(r["authors"]) >= 10: continue
-        ids = {norm(f"{a['fore']} {a['last']}") for a in r["authors"] if a.get("last")}
-        recs.append((y, group(r["journal"]), ids))
-        for a in ids: per[a][y] += 1
+for r in letters():                    # each PMID once
+    try: y = int(r["year"])
+    except (TypeError, ValueError): continue
+    if len(r["authors"]) >= 10: continue
+    ids = {norm(f"{a['fore']} {a['last']}") for a in r["authors"] if a.get("last")}
+    recs.append((y, group(r["journal"]), ids))
+    for a in ids: per[a][y] += 1
 prolific = {a for a, c in per.items() if min(c) >= 2023 and c[min(c)] >= 5}
 tot, hit = Counter(), Counter()
 for y, g, ids in recs:

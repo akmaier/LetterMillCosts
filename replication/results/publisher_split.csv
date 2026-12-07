@@ -1,49 +1,49 @@
 group,year,letters,with_prolific_debutant,share_pct
-Nature Portfolio,2019,458,0,0.0
-Nature Portfolio,2020,451,0,0.0
-Nature Portfolio,2021,490,0,0.0
-Nature Portfolio,2022,461,0,0.0
-Nature Portfolio,2023,442,1,0.23
-Nature Portfolio,2024,515,16,3.11
-Nature Portfolio,2025,434,22,5.07
-Nature Portfolio,2026,415,9,2.17
-NEJM,2019,656,0,0.0
-NEJM,2020,842,0,0.0
-NEJM,2021,685,0,0.0
-NEJM,2022,542,0,0.0
-NEJM,2023,542,8,1.48
-NEJM,2024,487,8,1.64
-NEJM,2025,472,13,2.75
-NEJM,2026,499,16,3.21
-Lancet family,2019,1181,0,0.0
-Lancet family,2020,1648,0,0.0
-Lancet family,2021,1371,0,0.0
-Lancet family,2022,1023,0,0.0
-Lancet family,2023,1112,17,1.53
-Lancet family,2024,1387,56,4.04
-Lancet family,2025,1379,107,7.76
-Lancet family,2026,1345,81,6.02
+Nature Portfolio,2019,417,0,0.0
+Nature Portfolio,2020,396,0,0.0
+Nature Portfolio,2021,458,0,0.0
+Nature Portfolio,2022,435,0,0.0
+Nature Portfolio,2023,416,1,0.24
+Nature Portfolio,2024,482,9,1.87
+Nature Portfolio,2025,389,3,0.77
+Nature Portfolio,2026,387,5,1.29
+NEJM,2019,649,0,0.0
+NEJM,2020,712,0,0.0
+NEJM,2021,568,0,0.0
+NEJM,2022,494,0,0.0
+NEJM,2023,531,5,0.94
+NEJM,2024,483,4,0.83
+NEJM,2025,470,7,1.49
+NEJM,2026,487,6,1.23
+Lancet family,2019,1035,0,0.0
+Lancet family,2020,1297,0,0.0
+Lancet family,2021,1068,0,0.0
+Lancet family,2022,865,0,0.0
+Lancet family,2023,877,6,0.68
+Lancet family,2024,1117,18,1.61
+Lancet family,2025,1071,35,3.27
+Lancet family,2026,1028,20,1.95
 JAMA Network,2019,556,0,0.0
 JAMA Network,2020,865,0,0.0
 JAMA Network,2021,666,0,0.0
 JAMA Network,2022,254,0,0.0
-JAMA Network,2023,602,23,3.82
-JAMA Network,2024,366,18,4.92
+JAMA Network,2023,602,18,2.99
+JAMA Network,2024,366,8,2.19
 JAMA Network,2025,2,0,0.0
 JAMA Network,2026,2,0,0.0
-BMJ,2019,547,0,0.0
-BMJ,2020,508,0,0.0
-BMJ,2021,464,0,0.0
-BMJ,2022,394,0,0.0
-BMJ,2023,432,6,1.39
-BMJ,2024,421,8,1.9
-BMJ,2025,294,3,1.02
-BMJ,2026,305,13,4.26
-other,2019,53668,0,0.0
-other,2020,73674,0,0.0
-other,2021,69727,0,0.0
-other,2022,60023,0,0.0
-other,2023,54498,3758,6.9
-other,2024,60372,7031,11.65
-other,2025,60736,10207,16.81
-other,2026,74924,15156,20.23
+BMJ,2019,527,0,0.0
+BMJ,2020,465,0,0.0
+BMJ,2021,413,0,0.0
+BMJ,2022,360,0,0.0
+BMJ,2023,406,5,1.23
+BMJ,2024,421,6,1.43
+BMJ,2025,291,0,0.0
+BMJ,2026,305,8,2.62
+other,2019,34383,0,0.0
+other,2020,45229,0,0.0
+other,2021,42156,0,0.0
+other,2022,34965,0,0.0
+other,2023,32080,833,2.6
+other,2024,36400,2413,6.63
+other,2025,36192,3640,10.06
+other,2026,47125,6001,12.73

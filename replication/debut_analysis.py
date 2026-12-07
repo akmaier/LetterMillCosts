@@ -39,22 +39,34 @@ def load_original():
         yield y, names, None
 
 
-def load_ours(key="name"):
+def letters():
+    """Every PubMed Letter record once. The download queries PubMed month by month and a record matches every month
+    its dates fall in, so about 32% of the rows are second copies (1,240,152 rows, 845,661 PMIDs; found by Soroosh
+    Tayebi Arasteh, 2026-12-07). Keep the first copy of each PMID."""
+    seen = set()
     for f in sorted((HERE / "data").glob("letters_*.jsonl.gz")):
         for line in gzip.open(f, "rt"):
             r = json.loads(line)
-            try:
-                y = int(r["year"])
-            except (TypeError, ValueError):
+            if r["pmid"] in seen:
                 continue
-            au = r["authors"]
-            if len(au) >= 10:          # same exclusion as the original dataset
-                continue
-            if key == "orcid":
-                ids = {a["orcid"] for a in au if a.get("orcid")}
-            else:
-                ids = {norm(f"{a['fore']} {a['last']}") for a in au if a.get("last")}
-            yield y, ids, None
+            seen.add(r["pmid"])
+            yield r
+
+
+def load_ours(key="name"):
+    for r in letters():
+        try:
+            y = int(r["year"])
+        except (TypeError, ValueError):
+            continue
+        au = r["authors"]
+        if len(au) >= 10:          # same exclusion as the original dataset
+            continue
+        if key == "orcid":
+            ids = {a["orcid"] for a in au if a.get("orcid")}
+        else:
+            ids = {norm(f"{a['fore']} {a['last']}") for a in au if a.get("last")}
+        yield y, ids, None
 
 
 def wilson(k, n, z=1.96):

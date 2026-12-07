@@ -1,123 +1,123 @@
 check,year,threshold,debutants,pct
-jan-nov only (<10 authors),2015,3,52070,4.484
-jan-nov only (<10 authors),2015,5,52070,0.72
-jan-nov only (<10 authors),2015,10,52070,0.086
-jan-nov only (<10 authors),2016,3,52148,4.491
-jan-nov only (<10 authors),2016,5,52148,0.715
-jan-nov only (<10 authors),2016,10,52148,0.09
-jan-nov only (<10 authors),2017,3,47531,4.391
-jan-nov only (<10 authors),2017,5,47531,0.631
-jan-nov only (<10 authors),2017,10,47531,0.072
-jan-nov only (<10 authors),2018,3,49199,4.833
-jan-nov only (<10 authors),2018,5,49199,0.705
-jan-nov only (<10 authors),2018,10,49199,0.059
-jan-nov only (<10 authors),2019,3,50473,4.846
-jan-nov only (<10 authors),2019,5,50473,0.822
-jan-nov only (<10 authors),2019,10,50473,0.075
-jan-nov only (<10 authors),2020,3,68325,6.952
-jan-nov only (<10 authors),2020,5,68325,1.494
-jan-nov only (<10 authors),2020,10,68325,0.249
-jan-nov only (<10 authors),2021,3,63016,6.098
-jan-nov only (<10 authors),2021,5,63016,1.2
-jan-nov only (<10 authors),2021,10,63016,0.14
-jan-nov only (<10 authors),2022,3,50435,6.075
-jan-nov only (<10 authors),2022,5,50435,1.233
-jan-nov only (<10 authors),2022,10,50435,0.246
-jan-nov only (<10 authors),2023,3,45210,6.18
-jan-nov only (<10 authors),2023,5,45210,1.274
-jan-nov only (<10 authors),2023,10,45210,0.197
-jan-nov only (<10 authors),2024,3,50085,6.671
-jan-nov only (<10 authors),2024,5,50085,1.627
-jan-nov only (<10 authors),2024,10,50085,0.278
-jan-nov only (<10 authors),2025,3,43109,7.374
-jan-nov only (<10 authors),2025,5,43109,2.169
-jan-nov only (<10 authors),2025,10,43109,0.466
-jan-nov only (<10 authors),2026,3,54902,8.767
-jan-nov only (<10 authors),2026,5,54902,2.654
-jan-nov only (<10 authors),2026,10,54902,0.605
-jan-nov only (<10 authors),RR 2023-26 vs 2006-22,3,,1.62 (1.59-1.65)
-jan-nov only (<10 authors),RR 2023-26 vs 2006-22,5,,2.67 (2.57-2.78)
-jan-nov only (<10 authors),RR 2023-26 vs 2006-22,10,,4.43 (4.01-4.90)
-no author-count exclusion,2015,3,71293,4.604
-no author-count exclusion,2015,5,71293,0.722
-no author-count exclusion,2015,10,71293,0.066
-no author-count exclusion,2016,3,68653,4.73
-no author-count exclusion,2016,5,68653,0.67
-no author-count exclusion,2016,10,68653,0.086
-no author-count exclusion,2017,3,63866,4.635
-no author-count exclusion,2017,5,63866,0.633
-no author-count exclusion,2017,10,63866,0.056
-no author-count exclusion,2018,3,68082,4.919
-no author-count exclusion,2018,5,68082,0.693
-no author-count exclusion,2018,10,68082,0.056
-no author-count exclusion,2019,3,69568,5.051
-no author-count exclusion,2019,5,69568,0.783
-no author-count exclusion,2019,10,69568,0.066
-no author-count exclusion,2020,3,96827,7.355
-no author-count exclusion,2020,5,96827,1.561
-no author-count exclusion,2020,10,96827,0.211
-no author-count exclusion,2021,3,89998,6.433
-no author-count exclusion,2021,5,89998,1.216
-no author-count exclusion,2021,10,89998,0.128
-no author-count exclusion,2022,3,72464,6.334
-no author-count exclusion,2022,5,72464,1.263
-no author-count exclusion,2022,10,72464,0.251
-no author-count exclusion,2023,3,64827,6.189
-no author-count exclusion,2023,5,64827,1.361
-no author-count exclusion,2023,10,64827,0.173
-no author-count exclusion,2024,3,69335,6.395
-no author-count exclusion,2024,5,69335,1.503
-no author-count exclusion,2024,10,69335,0.267
-no author-count exclusion,2025,3,63187,7.212
-no author-count exclusion,2025,5,63187,1.958
-no author-count exclusion,2025,10,63187,0.419
-no author-count exclusion,2026,3,73854,8.181
-no author-count exclusion,2026,5,73854,2.265
-no author-count exclusion,2026,10,73854,0.459
-no author-count exclusion,RR 2023-26 vs 2006-22,3,,1.46 (1.44-1.48)
-no author-count exclusion,RR 2023-26 vs 2006-22,5,,2.31 (2.23-2.39)
-no author-count exclusion,RR 2023-26 vs 2006-22,10,,3.90 (3.57-4.27)
-orcid coverage of author records (<10 authors),2005,,80644,0.0
-letters without month (<10 authors),2005,,3174,
-orcid coverage of author records (<10 authors),2006,,99004,0.0
-letters without month (<10 authors),2006,,3348,
-orcid coverage of author records (<10 authors),2007,,109446,0.0
-letters without month (<10 authors),2007,,3566,
-orcid coverage of author records (<10 authors),2008,,120779,0.0
-letters without month (<10 authors),2008,,3808,
-orcid coverage of author records (<10 authors),2009,,126529,0.0
-letters without month (<10 authors),2009,,3740,
-orcid coverage of author records (<10 authors),2010,,135297,0.0
-letters without month (<10 authors),2010,,3737,
-orcid coverage of author records (<10 authors),2011,,143454,0.0
-letters without month (<10 authors),2011,,3717,
-orcid coverage of author records (<10 authors),2012,,146762,0.0
-letters without month (<10 authors),2012,,3616,
-orcid coverage of author records (<10 authors),2013,,186554,0.0
-letters without month (<10 authors),2013,,4877,
-orcid coverage of author records (<10 authors),2014,,192569,0.05
-letters without month (<10 authors),2014,,5422,
-orcid coverage of author records (<10 authors),2015,,195855,0.31
-letters without month (<10 authors),2015,,5543,
-orcid coverage of author records (<10 authors),2016,,198345,1.05
-letters without month (<10 authors),2016,,4034,
-orcid coverage of author records (<10 authors),2017,,186869,3.93
-letters without month (<10 authors),2017,,3523,
-orcid coverage of author records (<10 authors),2018,,194463,7.73
-letters without month (<10 authors),2018,,3575,
-orcid coverage of author records (<10 authors),2019,,207242,10.9
-letters without month (<10 authors),2019,,3770,
-orcid coverage of author records (<10 authors),2020,,290442,14.73
-letters without month (<10 authors),2020,,4715,
-orcid coverage of author records (<10 authors),2021,,278746,17.64
-letters without month (<10 authors),2021,,4377,
-orcid coverage of author records (<10 authors),2022,,237850,20.52
-letters without month (<10 authors),2022,,3356,
-orcid coverage of author records (<10 authors),2023,,213155,19.64
-letters without month (<10 authors),2023,,3630,
-orcid coverage of author records (<10 authors),2024,,229740,18.97
-letters without month (<10 authors),2024,,4215,
-orcid coverage of author records (<10 authors),2025,,218789,20.99
-letters without month (<10 authors),2025,,5473,
-orcid coverage of author records (<10 authors),2026,,254298,24.75
-letters without month (<10 authors),2026,,5993,
+jan-nov only (<10 authors),2015,3,52070,1.15
+jan-nov only (<10 authors),2015,5,52070,0.2
+jan-nov only (<10 authors),2015,10,52070,0.008
+jan-nov only (<10 authors),2016,3,52148,1.009
+jan-nov only (<10 authors),2016,5,52148,0.176
+jan-nov only (<10 authors),2016,10,52148,0.019
+jan-nov only (<10 authors),2017,3,47531,1.025
+jan-nov only (<10 authors),2017,5,47531,0.135
+jan-nov only (<10 authors),2017,10,47531,0.027
+jan-nov only (<10 authors),2018,3,49199,1.071
+jan-nov only (<10 authors),2018,5,49199,0.144
+jan-nov only (<10 authors),2018,10,49199,0.016
+jan-nov only (<10 authors),2019,3,50473,1.171
+jan-nov only (<10 authors),2019,5,50473,0.192
+jan-nov only (<10 authors),2019,10,50473,0.008
+jan-nov only (<10 authors),2020,3,68325,1.876
+jan-nov only (<10 authors),2020,5,68325,0.366
+jan-nov only (<10 authors),2020,10,68325,0.026
+jan-nov only (<10 authors),2021,3,63016,1.455
+jan-nov only (<10 authors),2021,5,63016,0.249
+jan-nov only (<10 authors),2021,10,63016,0.022
+jan-nov only (<10 authors),2022,3,50435,1.384
+jan-nov only (<10 authors),2022,5,50435,0.299
+jan-nov only (<10 authors),2022,10,50435,0.048
+jan-nov only (<10 authors),2023,3,45210,1.493
+jan-nov only (<10 authors),2023,5,45210,0.29
+jan-nov only (<10 authors),2023,10,45210,0.04
+jan-nov only (<10 authors),2024,3,50085,2.13
+jan-nov only (<10 authors),2024,5,50085,0.519
+jan-nov only (<10 authors),2024,10,50085,0.09
+jan-nov only (<10 authors),2025,3,43109,2.607
+jan-nov only (<10 authors),2025,5,43109,0.631
+jan-nov only (<10 authors),2025,10,43109,0.158
+jan-nov only (<10 authors),2026,3,54902,3.566
+jan-nov only (<10 authors),2026,5,54902,1.005
+jan-nov only (<10 authors),2026,10,54902,0.273
+jan-nov only (<10 authors),RR 2023-26 vs 2006-22,3,,2.15 (2.08-2.22)
+jan-nov only (<10 authors),RR 2023-26 vs 2006-22,5,,3.62 (3.35-3.90)
+jan-nov only (<10 authors),RR 2023-26 vs 2006-22,10,,8.45 (6.93-10.30)
+no author-count exclusion,2015,3,71293,1.166
+no author-count exclusion,2015,5,71293,0.171
+no author-count exclusion,2015,10,71293,0.006
+no author-count exclusion,2016,3,68653,0.957
+no author-count exclusion,2016,5,68653,0.157
+no author-count exclusion,2016,10,68653,0.02
+no author-count exclusion,2017,3,63866,0.99
+no author-count exclusion,2017,5,63866,0.117
+no author-count exclusion,2017,10,63866,0.019
+no author-count exclusion,2018,3,68082,1.14
+no author-count exclusion,2018,5,68082,0.15
+no author-count exclusion,2018,10,68082,0.015
+no author-count exclusion,2019,3,69568,1.124
+no author-count exclusion,2019,5,69568,0.157
+no author-count exclusion,2019,10,69568,0.009
+no author-count exclusion,2020,3,96827,1.992
+no author-count exclusion,2020,5,96827,0.357
+no author-count exclusion,2020,10,96827,0.03
+no author-count exclusion,2021,3,89998,1.543
+no author-count exclusion,2021,5,89998,0.236
+no author-count exclusion,2021,10,89998,0.028
+no author-count exclusion,2022,3,72464,1.427
+no author-count exclusion,2022,5,72464,0.291
+no author-count exclusion,2022,10,72464,0.051
+no author-count exclusion,2023,3,64827,1.6
+no author-count exclusion,2023,5,64827,0.251
+no author-count exclusion,2023,10,64827,0.04
+no author-count exclusion,2024,3,69335,1.927
+no author-count exclusion,2024,5,69335,0.466
+no author-count exclusion,2024,10,69335,0.078
+no author-count exclusion,2025,3,63187,2.342
+no author-count exclusion,2025,5,63187,0.619
+no author-count exclusion,2025,10,63187,0.133
+no author-count exclusion,2026,3,73854,3.013
+no author-count exclusion,2026,5,73854,0.793
+no author-count exclusion,2026,10,73854,0.183
+no author-count exclusion,RR 2023-26 vs 2006-22,3,,1.79 (1.74-1.85)
+no author-count exclusion,RR 2023-26 vs 2006-22,5,,3.01 (2.81-3.21)
+no author-count exclusion,RR 2023-26 vs 2006-22,10,,5.88 (4.94-7.00)
+orcid coverage of author records (<10 authors),2005,,75812,0.0
+letters without month (<10 authors),2005,,3158,
+orcid coverage of author records (<10 authors),2006,,84322,0.0
+letters without month (<10 authors),2006,,3241,
+orcid coverage of author records (<10 authors),2007,,86971,0.0
+letters without month (<10 authors),2007,,3297,
+orcid coverage of author records (<10 authors),2008,,93220,0.0
+letters without month (<10 authors),2008,,3507,
+orcid coverage of author records (<10 authors),2009,,94278,0.0
+letters without month (<10 authors),2009,,3401,
+orcid coverage of author records (<10 authors),2010,,99620,0.0
+letters without month (<10 authors),2010,,3237,
+orcid coverage of author records (<10 authors),2011,,100552,0.0
+letters without month (<10 authors),2011,,3321,
+orcid coverage of author records (<10 authors),2012,,100870,0.0
+letters without month (<10 authors),2012,,3173,
+orcid coverage of author records (<10 authors),2013,,127576,0.01
+letters without month (<10 authors),2013,,4139,
+orcid coverage of author records (<10 authors),2014,,128266,0.06
+letters without month (<10 authors),2014,,4310,
+orcid coverage of author records (<10 authors),2015,,131320,0.32
+letters without month (<10 authors),2015,,4404,
+orcid coverage of author records (<10 authors),2016,,126381,0.99
+letters without month (<10 authors),2016,,2893,
+orcid coverage of author records (<10 authors),2017,,120999,3.68
+letters without month (<10 authors),2017,,2550,
+orcid coverage of author records (<10 authors),2018,,127094,7.03
+letters without month (<10 authors),2018,,2628,
+orcid coverage of author records (<10 authors),2019,,132111,9.98
+letters without month (<10 authors),2019,,2696,
+orcid coverage of author records (<10 authors),2020,,178806,13.97
+letters without month (<10 authors),2020,,3210,
+orcid coverage of author records (<10 authors),2021,,169033,16.69
+letters without month (<10 authors),2021,,2976,
+orcid coverage of author records (<10 authors),2022,,139659,20.0
+letters without month (<10 authors),2022,,2248,
+orcid coverage of author records (<10 authors),2023,,127325,19.41
+letters without month (<10 authors),2023,,2361,
+orcid coverage of author records (<10 authors),2024,,140340,18.77
+letters without month (<10 authors),2024,,2506,
+orcid coverage of author records (<10 authors),2025,,131561,21.17
+letters without month (<10 authors),2025,,3275,
+orcid coverage of author records (<10 authors),2026,,160483,25.59
+letters without month (<10 authors),2026,,3436,

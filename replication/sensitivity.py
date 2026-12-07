@@ -12,7 +12,7 @@ import csv, gzip, json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from debut_analysis import norm, rr_ci
+from debut_analysis import letters, norm, rr_ci
 
 HERE = Path(__file__).resolve().parent
 MONTHS = {m: i for i, m in enumerate(
@@ -29,14 +29,12 @@ def month_of(m):
 
 
 def records():
-    for f in sorted((HERE / "data").glob("letters_*.jsonl.gz")):
-        for line in gzip.open(f, "rt"):
-            r = json.loads(line)
-            try:
-                y = int(r["year"])
-            except (TypeError, ValueError):
-                continue
-            yield y, month_of(r.get("month")), r["authors"]
+    for r in letters():                # each PMID once
+        try:
+            y = int(r["year"])
+        except (TypeError, ValueError):
+            continue
+        yield y, month_of(r.get("month")), r["authors"]
 
 
 def debut_shares(rows, label):
